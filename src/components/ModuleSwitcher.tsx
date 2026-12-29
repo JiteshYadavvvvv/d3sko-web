@@ -1,3 +1,5 @@
+'use client';
+
 import { LayoutGroup, motion } from 'framer-motion';
 import { MODULES } from '../data/mockWorkspace';
 import { WEIGHTED_SPRING } from '../lib/motion';
@@ -55,9 +57,9 @@ export function ModuleSwitcher({ activeModule, onSelect }: ModuleSwitcherProps) 
         </LayoutGroup>
 
         <div className="hidden shrink-0 items-center gap-2 pl-4 font-mono text-[10px] tracking-[0.14em] text-[#5e5e58] uppercase lg:flex">
-          <span>STEP 01</span>
+          <span>STAGE 02</span>
           <span>/</span>
-          <span className="text-[#9b9b94]">STUB READY</span>
+          <span className="text-[#9b9b94]">LOCAL SYNC</span>
         </div>
       </div>
     </nav>

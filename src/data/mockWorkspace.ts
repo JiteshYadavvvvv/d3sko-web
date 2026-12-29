@@ -7,9 +7,23 @@ import type {
   YtCourseItem,
 } from '../types/workspace';
 
+function offsetDayIso(daysOffset: number): string {
+  const date = new Date();
+  date.setDate(date.getDate() + daysOffset);
+  return date.toISOString().slice(0, 10);
+}
+
+function offsetDateTimeIso(daysOffset: number, hours: number, minutes: number): string {
+  const date = new Date();
+  date.setDate(date.getDate() + daysOffset);
+  date.setHours(hours, minutes, 0, 0);
+  return date.toISOString();
+}
+
 export const MODULES: ModuleDefinition[] = [
   {
     id: 'overview',
+    path: '/',
     index: '01',
     label: 'Overview',
     shortLabel: 'Overview',
@@ -17,6 +31,7 @@ export const MODULES: ModuleDefinition[] = [
   },
   {
     id: 'todos',
+    path: '/todos',
     index: '02',
     label: 'To-Do',
     shortLabel: 'To-Do',
@@ -24,6 +39,7 @@ export const MODULES: ModuleDefinition[] = [
   },
   {
     id: 'reminders',
+    path: '/reminders',
     index: '03',
     label: 'Reminders',
     shortLabel: 'Reminders',
@@ -31,6 +47,7 @@ export const MODULES: ModuleDefinition[] = [
   },
   {
     id: 'yt-timeline',
+    path: '/yt-timeline',
     index: '04',
     label: 'YT Timeline',
     shortLabel: 'YT Timeline',
@@ -38,6 +55,7 @@ export const MODULES: ModuleDefinition[] = [
   },
   {
     id: 'notes',
+    path: '/notes',
     index: '05',
     label: 'Notes & PDFs',
     shortLabel: 'Notes',
@@ -45,6 +63,7 @@ export const MODULES: ModuleDefinition[] = [
   },
   {
     id: 'tools',
+    path: '/tools',
     index: '06',
     label: 'Student Tools',
     shortLabel: 'Tools',
@@ -56,34 +75,38 @@ export const MOCK_TODOS: TodoItem[] = [
   {
     id: 'td-01',
     title: 'Prove Raft leader completeness invariant',
-    course: 'CS 341',
-    dueLabel: 'TODAY 23:59',
+    tag: 'CS 341',
+    dueDate: offsetDayIso(0),
     priority: 'high',
     completed: false,
+    createdAt: offsetDateTimeIso(-1, 9, 0),
   },
   {
     id: 'td-02',
     title: 'Problem Set 07 — Singular Value Decomposition',
-    course: 'MATH 18.06',
-    dueLabel: 'TOMORROW',
+    tag: 'MATH 18.06',
+    dueDate: offsetDayIso(1),
     priority: 'high',
     completed: false,
+    createdAt: offsetDateTimeIso(-1, 11, 30),
   },
   {
     id: 'td-03',
     title: 'Annotate Transformer KV-cache memory bounds',
-    course: 'CS 229',
-    dueLabel: 'JAN 02',
+    tag: 'CS 229',
+    dueDate: offsetDayIso(3),
     priority: 'medium',
     completed: true,
+    createdAt: offsetDateTimeIso(-2, 14, 15),
   },
   {
     id: 'td-04',
     title: 'Refactor slab allocator free-list coalescing',
-    course: 'SYS 410',
-    dueLabel: 'JAN 04',
+    tag: 'SYS 410',
+    dueDate: offsetDayIso(5),
     priority: 'low',
     completed: false,
+    createdAt: offsetDateTimeIso(-2, 17, 45),
   },
 ];
 
@@ -91,30 +114,42 @@ export const MOCK_REMINDERS: ReminderItem[] = [
   {
     id: 'rm-01',
     title: 'Distributed Systems Oral Check-in',
-    timestamp: '20:30 IST',
-    countdown: 'IN 01H 27M',
-    category: 'session',
+    remindAt: offsetDateTimeIso(0, 21, 30),
+    repeat: 'none',
+    dismissed: false,
+    createdAt: offsetDateTimeIso(-1, 10, 0),
   },
   {
     id: 'rm-02',
-    title: 'Linear Algebra PSet 07 Portal Lock',
-    timestamp: 'DEC 30 // 18:00',
-    countdown: 'IN 22H 57M',
-    category: 'submission',
+    title: 'Spaced Repetition — Anki Core Deck',
+    remindAt: offsetDateTimeIso(0, 23, 0),
+    repeat: 'daily',
+    dismissed: false,
+    createdAt: offsetDateTimeIso(-3, 8, 0),
   },
   {
     id: 'rm-03',
-    title: 'Database Internals Midterm Review',
-    timestamp: 'JAN 03 // 10:00',
-    countdown: 'IN 04D 14H',
-    category: 'exam',
+    title: 'Linear Algebra PSet 07 Portal Lock',
+    remindAt: offsetDateTimeIso(1, 18, 0),
+    repeat: 'none',
+    dismissed: false,
+    createdAt: offsetDateTimeIso(-1, 13, 20),
   },
   {
     id: 'rm-04',
-    title: 'Seminar Paper Critique Upload',
-    timestamp: 'JAN 05 // 23:59',
-    countdown: 'IN 06D 04H',
-    category: 'submission',
+    title: 'Database Internals Weekly Lab Sync',
+    remindAt: offsetDateTimeIso(4, 10, 0),
+    repeat: 'weekly',
+    dismissed: false,
+    createdAt: offsetDateTimeIso(-5, 9, 15),
+  },
+  {
+    id: 'rm-05',
+    title: 'Operating Systems Kernel Checkpoint 02',
+    remindAt: offsetDateTimeIso(-1, 16, 0),
+    repeat: 'none',
+    dismissed: true,
+    createdAt: offsetDateTimeIso(-4, 12, 0),
   },
 ];
 

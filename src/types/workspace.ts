@@ -8,27 +8,48 @@ export type ModuleId =
 
 export interface ModuleDefinition {
   id: ModuleId;
+  path: string;
   index: string;
   label: string;
   shortLabel: string;
   tagline: string;
 }
 
+export type TodoPriority = 'low' | 'medium' | 'high';
+export type TodoFilter = 'all' | 'active' | 'completed' | 'high';
+
 export interface TodoItem {
   id: string;
   title: string;
-  course: string;
-  dueLabel: string;
-  priority: 'high' | 'medium' | 'low';
+  tag: string;
+  dueDate: string;
+  priority: TodoPriority;
   completed: boolean;
+  createdAt: string;
 }
+
+export interface CreateTodoInput {
+  title: string;
+  priority: TodoPriority;
+  dueDate: string;
+  tag?: string;
+}
+
+export type ReminderRepeat = 'none' | 'daily' | 'weekly';
 
 export interface ReminderItem {
   id: string;
   title: string;
-  timestamp: string;
-  countdown: string;
-  category: 'exam' | 'submission' | 'session';
+  remindAt: string;
+  repeat: ReminderRepeat;
+  dismissed: boolean;
+  createdAt: string;
+}
+
+export interface CreateReminderInput {
+  title: string;
+  remindAt: string;
+  repeat: ReminderRepeat;
 }
 
 export interface YtCourseItem {

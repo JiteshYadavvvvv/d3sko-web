@@ -1,10 +1,10 @@
+'use client';
+
 import { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowLeft, Layers } from 'lucide-react';
 import {
   MOCK_NOTES,
-  MOCK_REMINDERS,
-  MOCK_TODOS,
   MOCK_TOOLS,
   MOCK_YT_COURSES,
   MODULES,
@@ -12,17 +12,16 @@ import {
 import { api } from '../lib/api';
 import { EDITORIAL_EASE, gsap } from '../lib/gsap';
 import { TACTILE_SPRING } from '../lib/motion';
-import type { ModuleId } from '../types/workspace';
 import { KineticTile } from './KineticTile';
 
+export type StubModuleId = 'yt-timeline' | 'notes' | 'tools';
+
 interface ModuleStubViewProps {
-  moduleId: Exclude<ModuleId, 'overview'>;
+  moduleId: StubModuleId;
   onBackOverview: () => void;
 }
 
-const ENDPOINT_MAP: Record<Exclude<ModuleId, 'overview'>, string> = {
-  todos: api.todos.endpoint,
-  reminders: api.reminders.endpoint,
+const ENDPOINT_MAP: Record<StubModuleId, string> = {
   'yt-timeline': api.ytCourses.endpoint,
   notes: api.notes.endpoint,
   tools: `${api.baseUrl}/api/tools (local suite)`,
@@ -58,20 +57,6 @@ export function ModuleStubView({ moduleId, onBackOverview }: ModuleStubViewProps
 
   const previewRows = (() => {
     switch (moduleId) {
-      case 'todos':
-        return MOCK_TODOS.map((item) => ({
-          id: item.id,
-          primary: item.title,
-          secondary: `${item.course} · ${item.priority.toUpperCase()}`,
-          meta: item.dueLabel,
-        }));
-      case 'reminders':
-        return MOCK_REMINDERS.map((item) => ({
-          id: item.id,
-          primary: item.title,
-          secondary: `${item.category.toUpperCase()} · ${item.timestamp}`,
-          meta: item.countdown,
-        }));
       case 'yt-timeline':
         return MOCK_YT_COURSES.map((item) => ({
           id: item.id,
@@ -123,7 +108,7 @@ export function ModuleStubView({ moduleId, onBackOverview }: ModuleStubViewProps
 
       <div className="mb-10">
         <div className="mb-3 font-mono text-[11px] tracking-[0.18em] text-[#5e5e58] uppercase">
-          MODULE {definition.index} // STEP 01 SHELL
+          MODULE {definition.index} // STAGE 01 SHELL
         </div>
         <h1 className="overflow-hidden font-display text-[clamp(2.5rem,6vw,5.25rem)] leading-[0.94] font-bold tracking-[-0.04em] text-[#f4f4f0]">
           <span className="stub-line block">{definition.label}</span>

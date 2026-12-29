@@ -1,3 +1,5 @@
+'use client';
+
 import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import {
@@ -11,29 +13,42 @@ import {
 } from 'lucide-react';
 import {
   MOCK_NOTES,
-  MOCK_REMINDERS,
-  MOCK_TODOS,
   MOCK_TOOLS,
   MOCK_YT_COURSES,
 } from '../data/mockWorkspace';
 import { api } from '../lib/api';
 import { EDITORIAL_EASE, ScrollTrigger, gsap } from '../lib/gsap';
 import { TACTILE_SPRING } from '../lib/motion';
-import type { ModuleId, TodoItem } from '../types/workspace';
+import type { ModuleId, ReminderItem, TodoItem } from '../types/workspace';
 import { KineticTile } from './KineticTile';
+import { formatCountdown } from './RemindersView';
+import { formatDueDate } from './TodosView';
 
 interface OverviewCanvasProps {
   focusActive: boolean;
+  todos: TodoItem[];
+  reminders: ReminderItem[];
+  onToggleTodo: (id: string) => void;
   onSelectModule: (id: ModuleId) => void;
 }
 
-export function OverviewCanvas({ focusActive, onSelectModule }: OverviewCanvasProps) {
+export function OverviewCanvas({
+  focusActive,
+  todos,
+  reminders,
+  onToggleTodo,
+  onSelectModule,
+}: OverviewCanvasProps) {
   const rootRef = useRef<HTMLDivElement>(null);
   const heroRef = useRef<HTMLElement>(null);
   const bentoRef = useRef<HTMLElement>(null);
   const progressBarRef = useRef<HTMLDivElement>(null);
+  const [nowMs, setNowMs] = useState<number>(() => Date.now());
 
-  const [todos, setTodos] = useState<TodoItem[]>(MOCK_TODOS);
+  useEffect(() => {
+    const timer = window.setInterval(() => setNowMs(Date.now()), 1000);
+    return () => window.clearInterval(timer);
+  }, []);
 
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -135,15 +150,11 @@ export function OverviewCanvas({ focusActive, onSelectModule }: OverviewCanvasPr
     };
   }, []);
 
-  const toggleTodoPreview = (id: string) => {
-    setTodos((prev) =>
-      prev.map((item) =>
-        item.id === id ? { ...item, completed: !item.completed } : item,
-      ),
-    );
-  };
-
   const pendingCount = todos.filter((item) => !item.completed).length;
+  const activeReminders = [...reminders]
+    .filter((item) => !item.dismissed)
+    .sort((a, b) => new Date(a.remindAt).getTime() - new Date(b.remindAt).getTime())
+    .slice(0, 4);
 
   return (
     <div ref={rootRef} className="relative">
@@ -161,7 +172,7 @@ export function OverviewCanvas({ focusActive, onSelectModule }: OverviewCanvasPr
         <div className="hero-eyebrow mb-6 flex flex-wrap items-center justify-between gap-4 font-mono text-[11px] tracking-[0.16em] text-[#9b9b94] uppercase">
           <div className="flex items-center gap-3">
             <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#f4f4f0]" />
-            <span>STUDENT PRODUCTIVITY WORKSPACE // EDITION 01</span>
+            <span>STUDENT PRODUCTIVITY WORKSPACE // STAGE 02</span>
           </div>
           <span className="tabular-nums text-[#5e5e58]">
             API BASE — {api.baseUrl}
@@ -200,15 +211,15 @@ export function OverviewCanvas({ focusActive, onSelectModule }: OverviewCanvasPr
                 OPEN TASKS
               </div>
               <div className="mt-1 font-display text-2xl font-semibold tabular-nums text-[#f4f4f0] sm:text-3xl">
-                0{pendingCount}
+                {String(pendingCount).padStart(2, '0')}
               </div>
             </div>
             <div>
               <div className="font-mono text-[10px] tracking-[0.16em] text-[#5e5e58] uppercase">
-                LECTURE ARCS
+                ACTIVE ALERTS
               </div>
               <div className="mt-1 font-display text-2xl font-semibold tabular-nums text-[#f4f4f0] sm:text-3xl">
-                0{MOCK_YT_COURSES.length}
+                {String(activeReminders.length).padStart(2, '0')}
               </div>
             </div>
             <div>
@@ -263,11 +274,11 @@ export function OverviewCanvas({ focusActive, onSelectModule }: OverviewCanvasPr
               </div>
 
               <div className="divide-y divide-[#f4f4f0]/10 border-t hairline-border">
-                {todos.map((todo) => (
+                {todos.slice(0, 4).map((todo) => (
                   <button
                     key={todo.id}
                     type="button"
-                    onClick={() => toggleTodoPreview(todo.id)}
+                    onClick={() => onToggleTodo(todo.id)}
                     className="flex w-full items-center justify-between gap-4 py-3.5 text-left transition-colors hover:bg-[#f4f4f0]/[0.02]"
                   >
                     <div className="flex min-w-0 items-center gap-3.5">
@@ -295,7 +306,7 @@ export function OverviewCanvas({ focusActive, onSelectModule }: OverviewCanvasPr
 
                     <div className="flex shrink-0 items-center gap-2.5 font-mono text-[10px] tracking-[0.1em] uppercase">
                       <span className="hidden rounded border hairline-border px-2 py-0.5 text-[#9b9b94] sm:inline">
-                        {todo.course}
+                        {todo.tag}
                       </span>
                       <span
                         className={
@@ -304,7 +315,7 @@ export function OverviewCanvas({ focusActive, onSelectModule }: OverviewCanvasPr
                             : 'text-[#5e5e58]'
                         }
                       >
-                        {todo.dueLabel}
+                        {formatDueDate(todo.dueDate)}
                       </span>
                     </div>
                   </button>
@@ -331,7 +342,7 @@ export function OverviewCanvas({ focusActive, onSelectModule }: OverviewCanvasPr
               </div>
 
               <div className="space-y-3 border-t hairline-border pt-4">
-                {MOCK_REMINDERS.map((item) => (
+                {activeReminders.map((item) => (
                   <div
                     key={item.id}
                     className="flex items-start justify-between gap-3 rounded-xl border hairline-border bg-[#0a0a0a]/60 px-3.5 py-2.5"
@@ -341,11 +352,15 @@ export function OverviewCanvas({ focusActive, onSelectModule }: OverviewCanvasPr
                         {item.title}
                       </p>
                       <p className="mt-0.5 font-mono text-[10px] tracking-[0.1em] text-[#5e5e58] uppercase">
-                        {item.timestamp}
+                        {item.repeat !== 'none' ? `${item.repeat} · ` : ''}
+                        {new Date(item.remindAt).toLocaleTimeString('en-GB', {
+                          hour: '2-digit',
+                          minute: '2-digit',
+                        })}
                       </p>
                     </div>
                     <span className="shrink-0 font-mono text-[10px] tracking-[0.08em] tabular-nums text-[#9b9b94] uppercase">
-                      {item.countdown}
+                      {formatCountdown(item.remindAt, nowMs)}
                     </span>
                   </div>
                 ))}
@@ -483,7 +498,7 @@ export function OverviewCanvas({ focusActive, onSelectModule }: OverviewCanvasPr
                 <div className="flex items-center justify-between pt-2 font-mono text-[10px] tracking-[0.14em] text-[#9b9b94] uppercase">
                   <span className="flex items-center gap-1.5">
                     <BookOpen className="h-3.5 w-3.5" />
-                    STEP 01 FOUNDATION
+                    STAGE 02 ACTIVE
                   </span>
                   <span className="flex items-center gap-1 text-[#f4f4f0]">
                     LAUNCH

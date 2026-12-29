@@ -1,3 +1,5 @@
+'use client';
+
 import type { PointerEvent, ReactNode } from 'react';
 import { motion, useMotionTemplate, useMotionValue, useSpring } from 'framer-motion';
 import { TACTILE_SPRING } from '../lib/motion';
