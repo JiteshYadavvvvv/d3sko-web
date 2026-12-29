@@ -2,22 +2,28 @@
 
 import { useEffect, useState } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
-import { CommandDrawer } from './components/CommandDrawer';
+import { AboutView } from './components/AboutView';
+import { CalendarStrip } from './components/CalendarStrip';
+import { FooterRow } from './components/FooterRow';
 import { ModuleStubView } from './components/ModuleStubView';
-import { ModuleSwitcher } from './components/ModuleSwitcher';
-import { OverviewCanvas } from './components/OverviewCanvas';
+import { PhysicsPlayground } from './components/PhysicsPlayground';
 import { RemindersView } from './components/RemindersView';
 import { TodosView } from './components/TodosView';
 import { TopBar } from './components/TopBar';
-import { MODULES } from './data/mockWorkspace';
+import { ALL_MODULES } from './data/mockWorkspace';
 import { api } from './lib/api';
 import { MODULE_SWITCH_TRANSITION } from './lib/motion';
 import type { ModuleId, ReminderItem, TodoItem } from './types/workspace';
 
 function resolveModuleFromPath(pathname: string): ModuleId {
   const clean = pathname.replace(/\/+$/, '') || '/';
-  const match = MODULES.find((mod) => mod.path === clean);
+  const match = ALL_MODULES.find((mod) => mod.path === clean);
   return match ? match.id : 'overview';
+}
+
+function todayIsoDate(): string {
+  const now = new Date();
+  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
 }
 
 export function App() {
@@ -26,43 +32,63 @@ export function App() {
       ? resolveModuleFromPath(window.location.pathname)
       : 'overview',
   );
-  const [focusActive, setFocusActive] = useState<boolean>(true);
-  const [commandOpen, setCommandOpen] = useState<boolean>(false);
   const [todos, setTodos] = useState<TodoItem[]>(() => api.todos.listSync());
   const [reminders, setReminders] = useState<ReminderItem[]>(() =>
     api.reminders.listSync(),
   );
+  const [selectedDate, setSelectedDate] = useState<string | null>(null);
 
   useEffect(() => {
-    const handleShortcut = (event: KeyboardEvent) => {
-      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
-        event.preventDefault();
-        setCommandOpen((prev) => !prev);
-      }
-    };
-
     const handlePopState = () => {
       setActiveModule(resolveModuleFromPath(window.location.pathname));
     };
 
-    window.addEventListener('keydown', handleShortcut);
     window.addEventListener('popstate', handlePopState);
-    return () => {
-      window.removeEventListener('keydown', handleShortcut);
-      window.removeEventListener('popstate', handlePopState);
-    };
+    return () => window.removeEventListener('popstate', handlePopState);
   }, []);
+
+  const isAbout = activeModule === 'about';
+
+  useEffect(() => {
+    document.body.style.backgroundColor = isAbout ? '#000000' : '#FF5D00';
+  }, [isAbout]);
 
   const handleSelectModule = (id: ModuleId) => {
     setActiveModule(id);
-    const target = MODULES.find((mod) => mod.id === id);
+    const target = ALL_MODULES.find((mod) => mod.id === id);
     if (target && window.location.pathname !== target.path) {
       window.history.pushState(null, '', target.path);
     }
     window.scrollTo({ top: 0, behavior: 'auto' });
   };
 
-  const handleOverviewToggleTodo = async (id: string) => {
+  const handleDropTask = async (title: string) => {
+    const dueDate = selectedDate || todayIsoDate();
+    const previous = todos;
+    const optimistic: TodoItem = {
+      id: `td-temp-${Date.now()}`,
+      title,
+      priority: 'high',
+      dueDate,
+      tag: 'DESK',
+      completed: false,
+      createdAt: new Date().toISOString(),
+    };
+    setTodos([optimistic, ...previous]);
+    try {
+      const created = await api.todos.create({
+        title,
+        priority: 'high',
+        dueDate,
+        tag: 'DESK',
+      });
+      setTodos([created, ...previous]);
+    } catch {
+      setTodos(previous);
+    }
+  };
+
+  const handleToggleTodo = async (id: string) => {
     const previous = todos;
     setTodos(
       previous.map((item) =>
@@ -79,37 +105,41 @@ export function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen bg-[#0a0a0a] text-[#f4f4f0]">
-        <div aria-hidden="true" className="grain-overlay" />
-
+      <div
+        className={`flex min-h-screen flex-col transition-colors duration-300 ${
+          isAbout
+            ? 'bg-[#000000] text-[#FFFFFF]'
+            : 'bg-[#FF5D00] text-[#000000]'
+        }`}
+      >
         <TopBar
-          focusActive={focusActive}
-          onToggleFocus={() => setFocusActive((prev) => !prev)}
-          onOpenCommand={() => setCommandOpen(true)}
-          onResetOverview={() => handleSelectModule('overview')}
-        />
-
-        <ModuleSwitcher
           activeModule={activeModule}
-          onSelect={handleSelectModule}
+          darkSurface={isAbout}
+          onSelectModule={handleSelectModule}
         />
 
-        <main className="relative min-h-[calc(100vh-104px)]">
+        <main className="flex flex-1 flex-col">
           <AnimatePresence mode="wait">
             {activeModule === 'overview' && (
               <motion.div
                 key="overview"
-                initial={{ opacity: 0, y: 12 }}
+                initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={MODULE_SWITCH_TRANSITION}
+                className="flex flex-1 flex-col justify-between"
               >
-                <OverviewCanvas
-                  focusActive={focusActive}
+                <PhysicsPlayground
                   todos={todos}
-                  reminders={reminders}
-                  onToggleTodo={handleOverviewToggleTodo}
-                  onSelectModule={handleSelectModule}
+                  onAddTask={handleDropTask}
+                  onToggleTodo={handleToggleTodo}
+                  onOpenTasks={() => handleSelectModule('todos')}
+                />
+                <CalendarStrip
+                  todos={todos}
+                  selectedDate={selectedDate}
+                  onSelectDate={setSelectedDate}
+                  onToggleTodo={handleToggleTodo}
                 />
               </motion.div>
             )}
@@ -117,23 +147,19 @@ export function App() {
             {activeModule === 'todos' && (
               <motion.div
                 key="todos"
-                initial={{ opacity: 0, y: 12 }}
+                initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={MODULE_SWITCH_TRANSITION}
               >
-                <TodosView
-                  todos={todos}
-                  onTodosChange={setTodos}
-                  onBackOverview={() => handleSelectModule('overview')}
-                />
+                <TodosView todos={todos} onTodosChange={setTodos} />
               </motion.div>
             )}
 
             {activeModule === 'reminders' && (
               <motion.div
                 key="reminders"
-                initial={{ opacity: 0, y: 12 }}
+                initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={MODULE_SWITCH_TRANSITION}
@@ -141,7 +167,6 @@ export function App() {
                 <RemindersView
                   reminders={reminders}
                   onRemindersChange={setReminders}
-                  onBackOverview={() => handleSelectModule('overview')}
                 />
               </motion.div>
             )}
@@ -151,34 +176,33 @@ export function App() {
               activeModule === 'tools') && (
               <motion.div
                 key={activeModule}
-                initial={{ opacity: 0, y: 12 }}
+                initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={MODULE_SWITCH_TRANSITION}
               >
-                <ModuleStubView
-                  moduleId={activeModule}
-                  onBackOverview={() => handleSelectModule('overview')}
-                />
+                <ModuleStubView moduleId={activeModule} />
+              </motion.div>
+            )}
+
+            {activeModule === 'about' && (
+              <motion.div
+                key="about"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={MODULE_SWITCH_TRANSITION}
+                className="flex flex-1 flex-col"
+              >
+                <AboutView />
               </motion.div>
             )}
           </AnimatePresence>
         </main>
 
-        <footer className="border-t hairline-border bg-[#0a0a0a]">
-          <div className="mx-auto flex max-w-[1440px] flex-col justify-between gap-3 px-4 py-6 font-mono text-[10px] tracking-[0.16em] text-[#5e5e58] uppercase sm:flex-row sm:items-center sm:px-6 lg:px-10">
-            <span>D3SKO // STUDENT WORKSPACE</span>
-            <span>STAGE 02 — LOCAL PERSISTENCE READY FOR D3SKO-API</span>
-          </div>
-        </footer>
-
-        <CommandDrawer
-          open={commandOpen}
-          activeModule={activeModule}
-          focusActive={focusActive}
-          onClose={() => setCommandOpen(false)}
+        <FooterRow
+          darkSurface={isAbout}
           onSelectModule={handleSelectModule}
-          onToggleFocus={() => setFocusActive((prev) => !prev)}
         />
       </div>
     </MotionConfig>

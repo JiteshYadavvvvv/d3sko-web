@@ -7,10 +7,17 @@ import type {
   YtCourseItem,
 } from '../types/workspace';
 
+function localDateIso(date: Date): string {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, '0');
+  const d = String(date.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
 function offsetDayIso(daysOffset: number): string {
   const date = new Date();
   date.setDate(date.getDate() + daysOffset);
-  return date.toISOString().slice(0, 10);
+  return localDateIso(date);
 }
 
 function offsetDateTimeIso(daysOffset: number, hours: number, minutes: number): string {
@@ -20,62 +27,33 @@ function offsetDateTimeIso(daysOffset: number, hours: number, minutes: number): 
   return date.toISOString();
 }
 
-export const MODULES: ModuleDefinition[] = [
-  {
-    id: 'overview',
-    path: '/',
-    index: '01',
-    label: 'Overview',
-    shortLabel: 'Overview',
-    tagline: 'Editorial command surface for coursework, lectures, and deep focus.',
-  },
-  {
-    id: 'todos',
-    path: '/todos',
-    index: '02',
-    label: 'To-Do',
-    shortLabel: 'To-Do',
-    tagline: 'Weighted task queue sorted by academic urgency and cognitive load.',
-  },
-  {
-    id: 'reminders',
-    path: '/reminders',
-    index: '03',
-    label: 'Reminders',
-    shortLabel: 'Reminders',
-    tagline: 'Time-boxed deadlines, lab cutoffs, and spaced-repetition checkpoints.',
-  },
-  {
-    id: 'yt-timeline',
-    path: '/yt-timeline',
-    index: '04',
-    label: 'YT Timeline',
-    shortLabel: 'YT Timeline',
-    tagline: 'Timestamped lecture arcs, syllabus tracking, and playback resumes.',
-  },
-  {
-    id: 'notes',
-    path: '/notes',
-    index: '05',
-    label: 'Notes & PDFs',
-    shortLabel: 'Notes',
-    tagline: 'Markdown synthesis paired with annotated textbooks and problem sheets.',
-  },
-  {
-    id: 'tools',
-    path: '/tools',
-    index: '06',
-    label: 'Student Tools',
-    shortLabel: 'Tools',
-    tagline: 'Focus timer, GPA telemetry, LaTeX snippets, and citation utilities.',
-  },
+export const NAV_MODULES: ModuleDefinition[] = [
+  { id: 'todos', path: '/todos', label: 'Tasks' },
+  { id: 'reminders', path: '/reminders', label: 'Reminders' },
+  { id: 'yt-timeline', path: '/yt-timeline', label: 'YT Timeline' },
+  { id: 'notes', path: '/notes', label: 'Notes' },
+  { id: 'tools', path: '/tools', label: 'Tools' },
+  { id: 'about', path: '/about', label: 'About' },
 ];
+
+export const ALL_MODULES: ModuleDefinition[] = [
+  { id: 'overview', path: '/', label: 'Desk' },
+  ...NAV_MODULES,
+];
+
+export const STUDY_STREAK_DAYS_AGO: number[] = [
+  2, 3, 5, 7, 8, 11, 14, 15, 19, 22, 26, 31, 34, 39, 44, 48, 53, 61, 68, 74, 82, 91, 103, 112,
+];
+
+export function getSeededStreakDates(): string[] {
+  return STUDY_STREAK_DAYS_AGO.map((daysAgo) => offsetDayIso(-daysAgo));
+}
 
 export const MOCK_TODOS: TodoItem[] = [
   {
     id: 'td-01',
-    title: 'Prove Raft leader completeness invariant',
-    tag: 'CS 341',
+    title: 'DSA',
+    tag: 'GRAPH TREES',
     dueDate: offsetDayIso(0),
     priority: 'high',
     completed: false,
@@ -83,30 +61,48 @@ export const MOCK_TODOS: TodoItem[] = [
   },
   {
     id: 'td-02',
-    title: 'Problem Set 07 — Singular Value Decomposition',
-    tag: 'MATH 18.06',
-    dueDate: offsetDayIso(1),
+    title: 'MATH',
+    tag: 'SVD PSET 07',
+    dueDate: offsetDayIso(0),
     priority: 'high',
     completed: false,
-    createdAt: offsetDateTimeIso(-1, 11, 30),
+    createdAt: offsetDateTimeIso(-1, 10, 30),
   },
   {
     id: 'td-03',
-    title: 'Annotate Transformer KV-cache memory bounds',
-    tag: 'CS 229',
-    dueDate: offsetDayIso(3),
+    title: 'OS LAB',
+    tag: 'SLAB ALLOCATOR',
+    dueDate: offsetDayIso(1),
+    priority: 'high',
+    completed: false,
+    createdAt: offsetDateTimeIso(-1, 11, 15),
+  },
+  {
+    id: 'td-04',
+    title: 'FINISH VIDEO',
+    tag: 'MIT 18.06 L20',
+    dueDate: offsetDayIso(0),
     priority: 'medium',
     completed: true,
     createdAt: offsetDateTimeIso(-2, 14, 15),
   },
   {
-    id: 'td-04',
-    title: 'Refactor slab allocator free-list coalescing',
-    tag: 'SYS 410',
-    dueDate: offsetDayIso(5),
-    priority: 'low',
+    id: 'td-05',
+    title: 'READ PDF',
+    tag: 'BOYD CH.04',
+    dueDate: offsetDayIso(2),
+    priority: 'medium',
     completed: false,
     createdAt: offsetDateTimeIso(-2, 17, 45),
+  },
+  {
+    id: 'td-06',
+    title: 'REVISION',
+    tag: 'RAFT PROOF',
+    dueDate: offsetDayIso(-1),
+    priority: 'low',
+    completed: true,
+    createdAt: offsetDateTimeIso(-3, 15, 0),
   },
 ];
 
@@ -121,7 +117,7 @@ export const MOCK_REMINDERS: ReminderItem[] = [
   },
   {
     id: 'rm-02',
-    title: 'Spaced Repetition — Anki Core Deck',
+    title: 'Spaced Repetition — Core Deck',
     remindAt: offsetDateTimeIso(0, 23, 0),
     repeat: 'daily',
     dismissed: false,
@@ -129,7 +125,7 @@ export const MOCK_REMINDERS: ReminderItem[] = [
   },
   {
     id: 'rm-03',
-    title: 'Linear Algebra PSet 07 Portal Lock',
+    title: 'Linear Algebra PSet 07 Submission',
     remindAt: offsetDateTimeIso(1, 18, 0),
     repeat: 'none',
     dismissed: false,
@@ -145,7 +141,7 @@ export const MOCK_REMINDERS: ReminderItem[] = [
   },
   {
     id: 'rm-05',
-    title: 'Operating Systems Kernel Checkpoint 02',
+    title: 'OS Kernel Checkpoint 02',
     remindAt: offsetDateTimeIso(-1, 16, 0),
     repeat: 'none',
     dismissed: true,
@@ -192,32 +188,32 @@ export const MOCK_NOTES: NoteDocument[] = [
     title: 'raft-consensus-invariants.md',
     format: 'MD',
     course: 'CS 341',
-    pagesOrLines: '412 LINES',
-    updatedAt: '14M AGO',
+    pagesOrLines: '412 lines',
+    updatedAt: '14m ago',
   },
   {
     id: 'nt-02',
     title: 'Boyd_Convex_Optimization_Ch04.pdf',
     format: 'PDF',
     course: 'MATH 301',
-    pagesOrLines: '48 PAGES',
-    updatedAt: '2H AGO',
+    pagesOrLines: '48 pages',
+    updatedAt: '2h ago',
   },
   {
     id: 'nt-03',
     title: 'virtual-memory-page-tables.pdf',
     format: 'PDF',
     course: 'SYS 410',
-    pagesOrLines: '19 PAGES',
-    updatedAt: 'YESTERDAY',
+    pagesOrLines: '19 pages',
+    updatedAt: 'Yesterday',
   },
   {
     id: 'nt-04',
     title: 'spectral-theorem-cheatsheet.tex',
     format: 'TEX',
     course: 'MATH 18.06',
-    pagesOrLines: '128 LINES',
-    updatedAt: '3D AGO',
+    pagesOrLines: '128 lines',
+    updatedAt: '3d ago',
   },
 ];
 
@@ -226,18 +222,18 @@ export const MOCK_TOOLS: StudentToolItem[] = [
     id: 'tl-01',
     name: 'Focus Cadence',
     metric: '50 / 10',
-    status: 'SESSION READY',
+    status: 'Session Ready',
   },
   {
     id: 'tl-02',
     name: 'Term GPA Projection',
     metric: '3.92',
-    status: '18.0 CREDITS',
+    status: '18.0 Credits',
   },
   {
     id: 'tl-03',
     name: 'LaTeX Scratchpad',
-    metric: '24 MACROS',
-    status: 'SYNCED LOCAL',
+    metric: '24 Macros',
+    status: 'Synced Local',
   },
 ];

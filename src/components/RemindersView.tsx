@@ -2,7 +2,7 @@
 
 import { type FormEvent, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowLeft, Bell, Check, Plus, Repeat, RotateCcw, Trash2 } from 'lucide-react';
+import { Trash2 } from 'lucide-react';
 import { api } from '../lib/api';
 import { EDITORIAL_EASE, ScrollTrigger, gsap } from '../lib/gsap';
 import { TACTILE_SPRING, WEIGHTED_SPRING } from '../lib/motion';
@@ -11,7 +11,6 @@ import type { ReminderItem, ReminderRepeat } from '../types/workspace';
 interface RemindersViewProps {
   reminders: ReminderItem[];
   onRemindersChange: (next: ReminderItem[]) => void;
-  onBackOverview: () => void;
 }
 
 const REPEAT_OPTIONS: { id: ReminderRepeat; label: string }[] = [
@@ -66,7 +65,6 @@ function isSameLocalDay(a: Date, b: Date): boolean {
 export function RemindersView({
   reminders,
   onRemindersChange,
-  onBackOverview,
 }: RemindersViewProps) {
   const containerRef = useRef<HTMLElement>(null);
 
@@ -201,187 +199,139 @@ export function RemindersView({
 
   const sections: {
     id: string;
-    index: string;
     title: string;
     items: ReminderItem[];
     emptyText: string;
   }[] = [
     {
       id: 'today',
-      index: 'A',
       title: 'Today',
       items: grouped.today,
-      emptyText: 'No active reminders scheduled for today.',
+      emptyText: 'No active reminders today.',
     },
     {
       id: 'upcoming',
-      index: 'B',
       title: 'Upcoming',
       items: grouped.upcoming,
-      emptyText: 'No future reminders queued.',
+      emptyText: 'Nothing upcoming yet.',
     },
     {
       id: 'past',
-      index: 'C',
       title: 'Past / Done',
       items: grouped.pastOrDone,
-      emptyText: 'No dismissed or past reminders.',
+      emptyText: 'No past or dismissed reminders.',
     },
   ];
 
   return (
     <section
       ref={containerRef}
-      className="mx-auto max-w-[1440px] px-4 py-10 sm:px-6 sm:py-14 lg:px-10 lg:py-16"
+      className="mx-auto w-full max-w-[1600px] px-5 pt-6 pb-16 sm:px-8 lg:px-12"
     >
-      <div className="reminder-col-reveal mb-8 flex flex-wrap items-center justify-between gap-4 border-b hairline-border pb-5">
-        <motion.button
-          type="button"
-          onClick={onBackOverview}
-          whileHover={{ x: -2 }}
-          whileTap={{ scale: 0.98 }}
-          transition={TACTILE_SPRING}
-          className="flex items-center gap-2 rounded-full border hairline-border bg-[#111111] px-3.5 py-1.5 font-mono text-[11px] tracking-[0.1em] text-[#9b9b94] uppercase transition-colors hover:border-[#f4f4f0]/35 hover:text-[#f4f4f0]"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" />
-          <span>Overview</span>
-        </motion.button>
-
-        <div className="font-mono text-[11px] tracking-[0.14em] text-[#5e5e58] uppercase">
-          ENDPOINT // <span className="text-[#9b9b94]">{api.reminders.endpoint}</span>
-        </div>
-      </div>
-
-      <div className="reminder-col-reveal mb-10 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
-        <div className="lg:col-span-6">
-          <div className="mb-2 font-mono text-[11px] tracking-[0.18em] text-[#5e5e58] uppercase">
-            03 // CHRONOLOGICAL TIMELINE
-          </div>
-          <h1 className="font-display text-[clamp(2.5rem,5.5vw,4.75rem)] leading-[0.94] font-bold tracking-[-0.04em] text-[#f4f4f0]">
-            Reminders
+      <div className="reminder-col-reveal mb-10 grid grid-cols-1 gap-6 border-b border-[#000000]/25 pb-6 lg:grid-cols-12 lg:items-end">
+        <div className="lg:col-span-7">
+          <h1 className="font-display text-[clamp(2.8rem,6.5vw,5.5rem)] font-bold uppercase leading-[0.88] tracking-[-0.045em] text-[#FFFFFF]">
+            REMINDERS
           </h1>
         </div>
 
-        <div className="rounded-2xl border hairline-border bg-[#111111] p-4 sm:p-5 lg:col-span-6">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="min-w-0">
-              <div className="flex items-center gap-2 font-mono text-[10px] tracking-[0.16em] text-[#5e5e58] uppercase">
-                <Bell className="h-3 w-3 text-[#f4f4f0]" />
-                <span>NEXT UPCOMING COUNTDOWN</span>
-              </div>
-              <p className="mt-1 truncate text-sm font-medium text-[#f4f4f0]">
-                {grouped.nextActive ? grouped.nextActive.title : 'All scheduled reminders cleared'}
-              </p>
-            </div>
-            <div className="shrink-0 rounded-full border hairline-border-strong bg-[#0a0a0a] px-3.5 py-1.5 font-mono text-xs tracking-[0.12em] tabular-nums text-[#f4f4f0] uppercase">
-              {grouped.nextActive
-                ? formatCountdown(grouped.nextActive.remindAt, nowMs)
-                : 'STANDBY'}
-            </div>
-          </div>
+        <div className="flex flex-wrap items-baseline justify-between gap-3 lg:col-span-5 lg:justify-end">
+          <span className="font-sans text-xs font-semibold uppercase text-[#000000]/75">
+            {grouped.nextActive ? grouped.nextActive.title : 'All clear'}
+          </span>
+          <span className="bg-[#000000] px-3 py-1 font-display text-sm font-bold tracking-[0.06em] tabular-nums text-[#FFFFFF] uppercase">
+            {grouped.nextActive
+              ? formatCountdown(grouped.nextActive.remindAt, nowMs)
+              : 'STANDBY'}
+          </span>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <div className="reminder-col-reveal lg:col-span-4">
-          <form
-            onSubmit={handleAddReminder}
-            className="sticky top-28 rounded-2xl border hairline-border bg-[#111111] p-5 sm:p-6"
+      <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+        <form
+          onSubmit={handleAddReminder}
+          className="reminder-col-reveal space-y-5 lg:col-span-4"
+        >
+          <h2 className="font-display text-xl font-bold uppercase tracking-[-0.02em] text-[#000000]">
+            New Reminder
+          </h2>
+
+          <div>
+            <label className="mb-1 block font-sans text-[11px] font-semibold uppercase tracking-[0.04em] text-[#000000]/75">
+              Title
+            </label>
+            <input
+              type="text"
+              required
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              placeholder="e.g. Lab 04 submission..."
+              className="h-10 w-full border-b-2 border-[#000000]/40 bg-transparent font-sans text-base font-medium text-[#FFFFFF] placeholder:text-[#FFFFFF]/60 focus:border-[#FFFFFF] focus:outline-none"
+            />
+          </div>
+
+          <div>
+            <label className="mb-1 block font-sans text-[11px] font-semibold uppercase tracking-[0.04em] text-[#000000]/75">
+              Date &amp; Time
+            </label>
+            <input
+              type="datetime-local"
+              required
+              value={remindAt}
+              onChange={(e) => setRemindAt(e.target.value)}
+              className="h-10 w-full border-b-2 border-[#000000]/40 bg-transparent font-sans text-sm font-semibold text-[#000000] focus:border-[#000000] focus:outline-none"
+            />
+          </div>
+
+          <div>
+            <label className="mb-2 block font-sans text-[11px] font-semibold uppercase tracking-[0.04em] text-[#000000]/75">
+              Repeat
+            </label>
+            <div className="flex items-center gap-5">
+              {REPEAT_OPTIONS.map((option) => {
+                const selected = repeat === option.id;
+                return (
+                  <button
+                    key={option.id}
+                    type="button"
+                    onClick={() => setRepeat(option.id)}
+                    className={`font-sans text-xs font-bold uppercase transition-colors focus:outline-none ${
+                      selected
+                        ? 'text-[#FFFFFF] underline decoration-2 underline-offset-4'
+                        : 'text-[#000000]/70 hover:text-[#000000]'
+                    }`}
+                  >
+                    {option.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <motion.button
+            type="submit"
+            whileHover={{ x: 2 }}
+            whileTap={{ scale: 0.97 }}
+            transition={TACTILE_SPRING}
+            className="h-10 bg-[#000000] px-6 font-display text-xs font-bold tracking-[0.08em] text-[#FFFFFF] uppercase transition-opacity hover:opacity-85"
           >
-            <div className="mb-5 border-b hairline-border pb-3">
-              <span className="font-mono text-[10px] tracking-[0.18em] text-[#5e5e58] uppercase">
-                NEW CHECKPOINT
-              </span>
-              <h2 className="mt-1 font-display text-xl font-semibold tracking-[-0.02em] text-[#f4f4f0]">
-                Schedule Reminder
-              </h2>
-            </div>
+            Schedule
+          </motion.button>
+        </form>
 
-            <div className="space-y-4">
-              <div>
-                <label className="mb-1.5 block font-mono text-[10px] tracking-[0.16em] text-[#5e5e58] uppercase">
-                  Reminder Title
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={title}
-                  onChange={(e) => setTitle(e.target.value)}
-                  placeholder="e.g. Lab 04 code freeze..."
-                  className="h-10 w-full rounded-xl border hairline-border bg-[#0a0a0a] px-3.5 text-sm text-[#f4f4f0] placeholder:text-[#5e5e58] focus:border-[#f4f4f0]/40 focus:outline-none"
-                />
-              </div>
-
-              <div>
-                <label className="mb-1.5 block font-mono text-[10px] tracking-[0.16em] text-[#5e5e58] uppercase">
-                  Date &amp; Time
-                </label>
-                <input
-                  type="datetime-local"
-                  required
-                  value={remindAt}
-                  onChange={(e) => setRemindAt(e.target.value)}
-                  className="h-10 w-full rounded-xl border hairline-border bg-[#0a0a0a] px-3.5 font-mono text-xs text-[#f4f4f0] [color-scheme:dark] focus:border-[#f4f4f0]/40 focus:outline-none"
-                />
-              </div>
-
-              <div>
-                <label className="mb-1.5 block font-mono text-[10px] tracking-[0.16em] text-[#5e5e58] uppercase">
-                  Repeat Cadence
-                </label>
-                <div className="grid grid-cols-3 gap-1.5 rounded-xl border hairline-border bg-[#0a0a0a] p-1">
-                  {REPEAT_OPTIONS.map((option) => {
-                    const selected = repeat === option.id;
-                    return (
-                      <button
-                        key={option.id}
-                        type="button"
-                        onClick={() => setRepeat(option.id)}
-                        className={`h-8 rounded-lg font-mono text-[10px] tracking-[0.1em] uppercase transition-colors ${
-                          selected
-                            ? 'bg-[#f4f4f0] font-medium text-[#0a0a0a]'
-                            : 'text-[#9b9b94] hover:text-[#f4f4f0]'
-                        }`}
-                      >
-                        {option.label}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              <motion.button
-                type="submit"
-                whileHover={{ y: -1 }}
-                whileTap={{ scale: 0.98 }}
-                transition={TACTILE_SPRING}
-                className="mt-2 flex h-10 w-full items-center justify-center gap-2 rounded-xl bg-[#f4f4f0] font-mono text-[11px] font-medium tracking-[0.12em] text-[#0a0a0a] uppercase transition-opacity hover:opacity-90"
-              >
-                <Plus className="h-3.5 w-3.5" />
-                <span>Add Reminder</span>
-              </motion.button>
-            </div>
-          </form>
-        </div>
-
-        <div className="reminder-col-reveal space-y-8 lg:col-span-8">
+        <div className="reminder-col-reveal space-y-10 lg:col-span-8">
           {sections.map((section) => (
-            <div key={section.id} className="space-y-3">
-              <div className="flex items-center justify-between border-b hairline-border pb-2.5">
-                <div className="flex items-center gap-2.5">
-                  <span className="font-mono text-[10px] tracking-[0.16em] text-[#5e5e58] uppercase">
-                    {section.index} //
-                  </span>
-                  <h2 className="font-display text-lg font-semibold tracking-[-0.02em] text-[#f4f4f0]">
-                    {section.title}
-                  </h2>
-                </div>
-                <span className="font-mono text-[10px] tracking-[0.14em] tabular-nums text-[#9b9b94]">
-                  {String(section.items.length).padStart(2, '0')}
+            <div key={section.id}>
+              <div className="mb-2 flex items-baseline justify-between border-b border-[#000000]/25 pb-2">
+                <h2 className="font-display text-lg font-bold uppercase tracking-[-0.02em] text-[#000000]">
+                  {section.title}
+                </h2>
+                <span className="font-sans text-xs font-bold tabular-nums text-[#000000]/70">
+                  {section.items.length}
                 </span>
               </div>
 
-              <div className="space-y-2.5">
+              <div className="divide-y divide-[#000000]/16">
                 <AnimatePresence mode="popLayout" initial={false}>
                   {section.items.length === 0 ? (
                     <motion.div
@@ -391,7 +341,7 @@ export function RemindersView({
                       animate={{ opacity: 1 }}
                       exit={{ opacity: 0 }}
                       transition={WEIGHTED_SPRING}
-                      className="rounded-2xl border border-dashed hairline-border bg-[#111111]/40 px-4 py-6 font-mono text-[11px] tracking-[0.12em] text-[#5e5e58] uppercase"
+                      className="py-5 font-sans text-xs font-medium text-[#000000]/65"
                     >
                       {section.emptyText}
                     </motion.div>
@@ -404,34 +354,33 @@ export function RemindersView({
                           layout
                           initial={{ opacity: 0, y: 10 }}
                           animate={{ opacity: 1, y: 0 }}
-                          exit={{ opacity: 0, scale: 0.98 }}
+                          exit={{ opacity: 0, x: -12 }}
                           transition={WEIGHTED_SPRING}
-                          className="flex flex-col justify-between gap-3 rounded-2xl border hairline-border bg-[#111111] px-4 py-3.5 transition-colors hover:border-[#f4f4f0]/28 sm:flex-row sm:items-center sm:px-5"
+                          className="flex flex-col justify-between gap-3 py-4 sm:flex-row sm:items-center"
                         >
                           <div className="min-w-0">
                             <p
-                              className={`truncate text-sm font-medium sm:text-[15px] ${
-                                isDone ? 'text-[#5e5e58] line-through' : 'text-[#f4f4f0]'
+                              className={`truncate font-display text-lg font-bold uppercase tracking-[-0.02em] ${
+                                isDone
+                                  ? 'text-[#000000]/45 line-through'
+                                  : 'text-[#FFFFFF]'
                               }`}
                             >
                               {item.title}
                             </p>
-                            <div className="mt-1 flex flex-wrap items-center gap-2 font-mono text-[10px] tracking-[0.1em] text-[#9b9b94] uppercase">
+                            <div className="mt-0.5 flex flex-wrap items-center gap-3 font-sans text-xs font-semibold uppercase text-[#000000]/75">
                               <span className="tabular-nums">
                                 {formatReminderStamp(item.remindAt)}
                               </span>
                               {item.repeat !== 'none' && (
-                                <span className="inline-flex items-center gap-1 rounded border hairline-border px-1.5 py-0.5 text-[#9b9b94]">
-                                  <Repeat className="h-2.5 w-2.5" />
-                                  {item.repeat}
-                                </span>
+                                <span>· {item.repeat}</span>
                               )}
                             </div>
                           </div>
 
-                          <div className="flex shrink-0 items-center gap-2">
+                          <div className="flex shrink-0 items-center gap-4">
                             {!isDone && (
-                              <span className="rounded-full border hairline-border bg-[#0a0a0a] px-2.5 py-1 font-mono text-[10px] tracking-[0.1em] tabular-nums text-[#9b9b94] uppercase">
+                              <span className="font-sans text-xs font-bold tabular-nums text-[#000000]">
                                 {formatCountdown(item.remindAt, nowMs)}
                               </span>
                             )}
@@ -439,38 +388,27 @@ export function RemindersView({
                             <motion.button
                               type="button"
                               onClick={() => handleToggleDismiss(item.id)}
-                              whileHover={{ y: -1 }}
-                              whileTap={{ scale: 0.95 }}
+                              whileTap={{ scale: 0.94 }}
                               transition={TACTILE_SPRING}
-                              className={`flex h-8 items-center gap-1.5 rounded-full border px-3 font-mono text-[10px] tracking-[0.1em] uppercase transition-colors ${
+                              className={`px-3 py-1 font-display text-[11px] font-bold uppercase tracking-[0.06em] transition-opacity ${
                                 isDone
-                                  ? 'hairline-border bg-[#0a0a0a] text-[#9b9b94] hover:border-[#f4f4f0]/35 hover:text-[#f4f4f0]'
-                                  : 'border-[#f4f4f0]/30 bg-[#f4f4f0] font-medium text-[#0a0a0a] hover:opacity-90'
+                                  ? 'border border-[#000000]/40 text-[#000000]'
+                                  : 'bg-[#000000] text-[#FFFFFF]'
                               }`}
                             >
-                              {isDone ? (
-                                <>
-                                  <RotateCcw className="h-3 w-3" />
-                                  <span>Restore</span>
-                                </>
-                              ) : (
-                                <>
-                                  <Check className="h-3 w-3" />
-                                  <span>Dismiss</span>
-                                </>
-                              )}
+                              {isDone ? 'Restore' : 'Dismiss'}
                             </motion.button>
 
                             <motion.button
                               type="button"
                               onClick={() => handleDelete(item.id)}
-                              whileHover={{ scale: 1.06 }}
-                              whileTap={{ scale: 0.92 }}
+                              whileHover={{ scale: 1.1 }}
+                              whileTap={{ scale: 0.9 }}
                               transition={TACTILE_SPRING}
                               aria-label={`Delete ${item.title}`}
-                              className="rounded-lg border border-transparent p-1.5 text-[#5e5e58] transition-colors hover:border-[#f4f4f0]/20 hover:text-[#f4f4f0]"
+                              className="text-[#000000]/60 transition-colors hover:text-[#000000]"
                             >
-                              <Trash2 className="h-3.5 w-3.5" />
+                              <Trash2 className="h-4 w-4" />
                             </motion.button>
                           </div>
                         </motion.div>

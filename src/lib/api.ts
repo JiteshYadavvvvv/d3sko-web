@@ -13,7 +13,7 @@ import type {
   YtCourseItem,
 } from '../types/workspace';
 
-const TODOS_STORAGE_KEY = 'd3sko:todos:v1';
+const TODOS_STORAGE_KEY = 'd3sko:todos:v2';
 const REMINDERS_STORAGE_KEY = 'd3sko:reminders:v1';
 
 export const API_BASE_URL: string =

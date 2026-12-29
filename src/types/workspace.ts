@@ -4,15 +4,13 @@ export type ModuleId =
   | 'reminders'
   | 'yt-timeline'
   | 'notes'
-  | 'tools';
+  | 'tools'
+  | 'about';
 
 export interface ModuleDefinition {
   id: ModuleId;
   path: string;
-  index: string;
   label: string;
-  shortLabel: string;
-  tagline: string;
 }
 
 export type TodoPriority = 'low' | 'medium' | 'high';
