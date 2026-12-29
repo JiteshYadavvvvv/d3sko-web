@@ -1,7 +1,11 @@
 import type {
+  AitBranch,
+  AitYear,
   ModuleDefinition,
   ReminderItem,
+  StudentQuickLink,
   StudentToolItem,
+  SyllabusCourse,
   TodoItem,
   VaultItem,
   YtCourseItem,
@@ -30,6 +34,7 @@ function offsetDateTimeIso(daysOffset: number, hours: number, minutes: number): 
 export const NAV_MODULES: ModuleDefinition[] = [
   { id: 'todos', path: '/todos', label: 'Tasks' },
   { id: 'reminders', path: '/reminders', label: 'Reminders' },
+  { id: 'academics', path: '/academics', label: 'Academics' },
   { id: 'yt-timeline', path: '/yt', label: 'YT' },
   { id: 'notes', path: '/notes', label: 'Notes' },
   { id: 'tools', path: '/tools', label: 'Tools' },
@@ -40,6 +45,269 @@ export const ALL_MODULES: ModuleDefinition[] = [
   { id: 'overview', path: '/', label: 'Desk' },
   ...NAV_MODULES,
 ];
+
+export const AIT_YEARS: AitYear[] = ['FE', 'SE', 'TE', 'BE'];
+export const AIT_BRANCHES: AitBranch[] = ['CE', 'IT', 'E&TC', 'ME'];
+
+export const AIT_STUDENT_LINKS: StudentQuickLink[] = [
+  {
+    id: 'sl-01',
+    label: 'Department Syllabus PDFs',
+    endpointPath: '/api/academics/syllabus-pdfs',
+    targetModule: 'notes',
+  },
+  {
+    id: 'sl-02',
+    label: 'Exam Timetable',
+    endpointPath: '/api/academics/exam-timetable',
+    targetModule: 'reminders',
+  },
+  {
+    id: 'sl-03',
+    label: 'IEEE / Club Notes',
+    endpointPath: '/api/academics/club-notes',
+    targetModule: 'notes',
+  },
+  {
+    id: 'sl-04',
+    label: 'CGPA Target',
+    endpointPath: '/api/academics/cgpa-target',
+    targetModule: 'tools',
+  },
+];
+
+const FE_NEP_COURSES: SyllabusCourse[] = [
+  {
+    code: '25FE-EM101',
+    title: 'Engineering Mathematics-I',
+    credits: 4,
+    units: [
+      {
+        id: 'em1-u1',
+        unitNumber: 'Unit I',
+        title: 'Matrices, Rank & Linear Systems',
+        hours: 9,
+        completed: true,
+        ytSlot: 'Gajendra Purohit · Matrices Lec 01-06',
+        pdfSlot: 'NEP_EM1_Matrices_Notes.pdf',
+      },
+      {
+        id: 'em1-u2',
+        unitNumber: 'Unit II',
+        title: 'Eigenvalues, Eigenvectors & Cayley-Hamilton',
+        hours: 8,
+        completed: false,
+        ytSlot: 'MIT 18.06 · Strang Lec 21',
+        pdfSlot: 'EM1_Eigen_Problems.pdf',
+      },
+      {
+        id: 'em1-u3',
+        unitNumber: 'Unit III',
+        title: 'Differential Calculus & Mean Value Theorems',
+        hours: 8,
+        completed: false,
+        ytSlot: '3Blue1Brown · Calculus Ch.04',
+        pdfSlot: 'EM1_Taylor_Series.pdf',
+      },
+      {
+        id: 'em1-u4',
+        unitNumber: 'Unit IV',
+        title: 'Partial Differentiation & Jacobians',
+        hours: 9,
+        completed: false,
+        ytSlot: 'Khan Academy · Multivariable Partials',
+        pdfSlot: 'EM1_Jacobian_Sheet.pdf',
+      },
+      {
+        id: 'em1-u5',
+        unitNumber: 'Unit V',
+        title: 'Integral Calculus & Multiple Integrals',
+        hours: 8,
+        completed: false,
+        ytSlot: 'Professor Leonard · Triple Integrals',
+        pdfSlot: 'EM1_Multiple_Integrals.pdf',
+      },
+    ],
+  },
+  {
+    code: '25FE-CS102',
+    title: 'Object Oriented Programming',
+    credits: 3,
+    units: [
+      {
+        id: 'oop-u1',
+        unitNumber: 'Unit I',
+        title: 'Classes, Objects & Memory Model',
+        hours: 7,
+        completed: true,
+        ytSlot: 'Cherno C++ · Classes & Pointers',
+        pdfSlot: 'OOP_Unit1_Memory.pdf',
+      },
+      {
+        id: 'oop-u2',
+        unitNumber: 'Unit II',
+        title: 'Inheritance, Polymorphism & Virtual Tables',
+        hours: 8,
+        completed: false,
+        ytSlot: 'Cherno C++ · Virtual Functions',
+        pdfSlot: 'OOP_VTable_Guide.pdf',
+      },
+      {
+        id: 'oop-u3',
+        unitNumber: 'Unit III',
+        title: 'Templates, Generics & STL Containers',
+        hours: 7,
+        completed: false,
+        ytSlot: 'Striver · C++ STL One Shot',
+        pdfSlot: 'OOP_STL_Cheatsheet.pdf',
+      },
+      {
+        id: 'oop-u4',
+        unitNumber: 'Unit IV',
+        title: 'Exception Handling & File Streams',
+        hours: 6,
+        completed: false,
+        ytSlot: 'CodeBeauty · File I/O Streams',
+        pdfSlot: 'OOP_Streams_Lab.pdf',
+      },
+    ],
+  },
+  {
+    code: '25FE-DT103',
+    title: 'Design Thinking & Idea Lab',
+    credits: 2,
+    units: [
+      {
+        id: 'dt-u1',
+        unitNumber: 'Unit I',
+        title: 'Empathy Mapping & Problem Framing',
+        hours: 6,
+        completed: true,
+        ytSlot: 'Stanford d.school · Field Empathy',
+        pdfSlot: 'DT_Empathy_Canvas.pdf',
+      },
+      {
+        id: 'dt-u2',
+        unitNumber: 'Unit II',
+        title: 'Rapid Ideation, Wireframing & Prototyping',
+        hours: 7,
+        completed: false,
+        ytSlot: 'NN/g · Rapid Paper Prototyping',
+        pdfSlot: 'DT_Prototype_Log.pdf',
+      },
+      {
+        id: 'dt-u3',
+        unitNumber: 'Unit III',
+        title: 'Usability Testing & Iteration Loops',
+        hours: 6,
+        completed: false,
+        ytSlot: 'Y Combinator · User Interviews',
+        pdfSlot: 'DT_Testing_Rubric.pdf',
+      },
+    ],
+  },
+  {
+    code: '25FE-HS104',
+    title: 'Constitution of India',
+    credits: 1,
+    units: [
+      {
+        id: 'coi-u1',
+        unitNumber: 'Unit I',
+        title: 'Preamble, Fundamental Rights & Duties',
+        hours: 5,
+        completed: false,
+        ytSlot: 'Finology · Articles 12-35 Breakdown',
+        pdfSlot: 'COI_Part_III_Summary.pdf',
+      },
+      {
+        id: 'coi-u2',
+        unitNumber: 'Unit II',
+        title: 'Union Executive, Parliament & Federal Structure',
+        hours: 5,
+        completed: false,
+        ytSlot: 'StudyIQ · Parliamentary System',
+        pdfSlot: 'COI_Union_Federal.pdf',
+      },
+      {
+        id: 'coi-u3',
+        unitNumber: 'Unit III',
+        title: 'Directive Principles & Constitutional Amendments',
+        hours: 4,
+        completed: false,
+        ytSlot: 'Finology · Key Amendments',
+        pdfSlot: 'COI_Amendments_List.pdf',
+      },
+    ],
+  },
+];
+
+export function getSeededSyllabus(year: AitYear, branch: AitBranch): SyllabusCourse[] {
+  if (year === 'FE') return FE_NEP_COURSES;
+
+  const prefix = `25${year}-${branch === 'E&TC' ? 'ET' : branch}`;
+  return [
+    {
+      code: `${prefix}301`,
+      title: `${branch} Core Architecture & Systems (${year})`,
+      credits: 4,
+      units: [
+        {
+          id: `${year}-${branch}-u1`,
+          unitNumber: 'Unit I',
+          title: 'Foundations, Models & Formal Specification',
+          hours: 8,
+          completed: false,
+          ytSlot: `NPTEL · ${branch} Lecture Series 01`,
+          pdfSlot: `${year}_${branch}_Unit1.pdf`,
+        },
+        {
+          id: `${year}-${branch}-u2`,
+          unitNumber: 'Unit II',
+          title: 'Optimization, Throughput & Design Tradeoffs',
+          hours: 8,
+          completed: false,
+          ytSlot: `MIT OCW · ${branch} Seminar`,
+          pdfSlot: `${year}_${branch}_Unit2.pdf`,
+        },
+        {
+          id: `${year}-${branch}-u3`,
+          unitNumber: 'Unit III',
+          title: 'Applied Laboratory & Capstone Synthesis',
+          hours: 8,
+          completed: false,
+          ytSlot: `AIT Lab Walkthrough · ${year}`,
+          pdfSlot: `${year}_${branch}_LabManual.pdf`,
+        },
+      ],
+    },
+    {
+      code: `${prefix}302`,
+      title: `${branch} Applied Computation & Electives`,
+      credits: 3,
+      units: [
+        {
+          id: `${year}-${branch}-e1`,
+          unitNumber: 'Unit I',
+          title: 'Algorithmic Modeling & Numerical Methods',
+          hours: 7,
+          completed: false,
+          ytSlot: 'Stanford CS · Numerical Foundations',
+          pdfSlot: `${year}_${branch}_Elective1.pdf`,
+        },
+        {
+          id: `${year}-${branch}-e2`,
+          unitNumber: 'Unit II',
+          title: 'Project Evaluation & Research Paper Review',
+          hours: 7,
+          completed: false,
+          ytSlot: 'IEEE Xplore · Paper Reading Guide',
+          pdfSlot: `${year}_${branch}_Elective2.pdf`,
+        },
+      ],
+    },
+  ];
+}
 
 export const STUDY_STREAK_DAYS_AGO: number[] = [
   2, 3, 5, 7, 8, 11, 14, 15, 19, 22, 26, 31, 34, 39, 44, 48, 53, 61, 68, 74, 82, 91, 103, 112,

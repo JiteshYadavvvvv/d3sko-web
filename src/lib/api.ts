@@ -1,15 +1,21 @@
 import {
+  AIT_STUDENT_LINKS,
   MOCK_REMINDERS,
   MOCK_TODOS,
   MOCK_VAULT_ITEMS,
   MOCK_YT_COURSES,
+  getSeededSyllabus,
 } from '../data/mockWorkspace';
 import type {
+  AitBranch,
+  AitYear,
   CreateLinkInput,
   CreateNoteInput,
   CreateReminderInput,
   CreateTodoInput,
   ReminderItem,
+  StudentQuickLink,
+  SyllabusCourse,
   TodoItem,
   UpdateNoteInput,
   VaultItem,
@@ -19,6 +25,7 @@ import type {
 const TODOS_STORAGE_KEY = 'd3sko:todos:v2';
 const REMINDERS_STORAGE_KEY = 'd3sko:reminders:v1';
 const NOTES_STORAGE_KEY = 'd3sko:notes:v1';
+const ACADEMICS_STORAGE_KEY = 'd3sko:academics:v1';
 
 const pdfSessionUrls = new Map<string, string>();
 
@@ -123,6 +130,12 @@ function buildPreview(content: string): string {
   return singleLine.length > 110 ? `${singleLine.slice(0, 110)}…` : singleLine;
 }
 
+type SyllabusStore = Record<string, SyllabusCourse[]>;
+
+function syllabusKey(year: AitYear, branch: AitBranch): string {
+  return `${year}:${branch}`;
+}
+
 export const api = {
   baseUrl: API_BASE_URL,
 
@@ -214,6 +227,84 @@ export const api = {
       const next = this.listSync().filter((item) => item.id !== id);
       writeStorage(REMINDERS_STORAGE_KEY, next);
       return next;
+    },
+  },
+
+  academics: {
+    endpoint: buildApiUrl('/api/academics/syllabus'),
+
+    getSyllabusSync(year: AitYear, branch: AitBranch): SyllabusCourse[] {
+      const store = readStorage<SyllabusStore>(ACADEMICS_STORAGE_KEY, {});
+      const key = syllabusKey(year, branch);
+      if (store[key]) return store[key];
+      const seeded = getSeededSyllabus(year, branch);
+      writeStorage(ACADEMICS_STORAGE_KEY, { ...store, [key]: seeded });
+      return seeded;
+    },
+
+    async list(
+      year: AitYear,
+      branch: AitBranch,
+    ): Promise<ApiStubResponse<SyllabusCourse[]>> {
+      return {
+        data: this.getSyllabusSync(year, branch),
+        source: 'local',
+        endpoint: `${this.endpoint}?year=${year}&branch=${encodeURIComponent(branch)}`,
+      };
+    },
+
+    async toggleUnit(
+      year: AitYear,
+      branch: AitBranch,
+      courseCode: string,
+      unitId: string,
+    ): Promise<SyllabusCourse[]> {
+      const store = readStorage<SyllabusStore>(ACADEMICS_STORAGE_KEY, {});
+      const key = syllabusKey(year, branch);
+      const current = this.getSyllabusSync(year, branch);
+      const next = current.map((course) =>
+        course.code !== courseCode
+          ? course
+          : {
+              ...course,
+              units: course.units.map((unit) =>
+                unit.id === unitId
+                  ? { ...unit, completed: !unit.completed }
+                  : unit,
+              ),
+            },
+      );
+      writeStorage(ACADEMICS_STORAGE_KEY, { ...store, [key]: next });
+      return next;
+    },
+
+    async saveSyllabus(
+      year: AitYear,
+      branch: AitBranch,
+      courses: SyllabusCourse[],
+    ): Promise<SyllabusCourse[]> {
+      const store = readStorage<SyllabusStore>(ACADEMICS_STORAGE_KEY, {});
+      const key = syllabusKey(year, branch);
+      writeStorage(ACADEMICS_STORAGE_KEY, { ...store, [key]: courses });
+      return courses;
+    },
+
+    async resetSyllabus(
+      year: AitYear,
+      branch: AitBranch,
+    ): Promise<SyllabusCourse[]> {
+      const store = readStorage<SyllabusStore>(ACADEMICS_STORAGE_KEY, {});
+      const key = syllabusKey(year, branch);
+      const seeded = getSeededSyllabus(year, branch);
+      writeStorage(ACADEMICS_STORAGE_KEY, { ...store, [key]: seeded });
+      return seeded;
+    },
+
+    studentLinks(): (StudentQuickLink & { endpoint: string })[] {
+      return AIT_STUDENT_LINKS.map((link) => ({
+        ...link,
+        endpoint: buildApiUrl(link.endpointPath),
+      }));
     },
   },
 

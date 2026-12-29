@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import { AboutView } from './components/AboutView';
+import { AcademicsView } from './components/AcademicsView';
 import { CalendarStrip } from './components/CalendarStrip';
 import { FooterRow } from './components/FooterRow';
 import { ModuleStubView } from './components/ModuleStubView';
@@ -15,7 +16,13 @@ import { TopBar } from './components/TopBar';
 import { ALL_MODULES } from './data/mockWorkspace';
 import { api } from './lib/api';
 import { MODULE_SWITCH_TRANSITION } from './lib/motion';
-import type { ModuleId, ReminderItem, TodoItem, VaultItem } from './types/workspace';
+import type {
+  ModuleId,
+  ReminderItem,
+  SyllabusUnit,
+  TodoItem,
+  VaultItem,
+} from './types/workspace';
 
 interface RouteSurface {
   bgHex: string;
@@ -40,6 +47,11 @@ const ROUTE_SURFACES: Record<ModuleId, RouteSurface> = {
     inkTone: 'white',
   },
   reminders: {
+    bgHex: '#000000',
+    surfaceClass: 'bg-[#000000] text-[#FFFFFF]',
+    inkTone: 'white',
+  },
+  academics: {
     bgHex: '#000000',
     surfaceClass: 'bg-[#000000] text-[#FFFFFF]',
     inkTone: 'white',
@@ -140,6 +152,36 @@ export function App() {
     }
   };
 
+  const handlePushUnitToTasks = async (
+    courseCode: string,
+    unit: SyllabusUnit,
+  ) => {
+    const previous = todos;
+    const title = `${unit.unitNumber}: ${unit.title}`;
+    const dueDate = todayIsoDate();
+    const optimistic: TodoItem = {
+      id: `td-temp-${Date.now()}`,
+      title,
+      priority: 'medium',
+      dueDate,
+      tag: courseCode,
+      completed: false,
+      createdAt: new Date().toISOString(),
+    };
+    setTodos([optimistic, ...previous]);
+    try {
+      const created = await api.todos.create({
+        title,
+        priority: 'medium',
+        dueDate,
+        tag: courseCode,
+      });
+      setTodos([created, ...previous]);
+    } catch {
+      setTodos(previous);
+    }
+  };
+
   const handleToggleTodo = async (id: string) => {
     const previous = todos;
     setTodos(
@@ -217,6 +259,21 @@ export function App() {
                 <RemindersView
                   reminders={reminders}
                   onRemindersChange={setReminders}
+                />
+              </motion.div>
+            )}
+
+            {activeModule === 'academics' && (
+              <motion.div
+                key="academics"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={MODULE_SWITCH_TRANSITION}
+              >
+                <AcademicsView
+                  onPushUnitToTasks={handlePushUnitToTasks}
+                  onSelectModule={handleSelectModule}
                 />
               </motion.div>
             )}

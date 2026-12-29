@@ -2,6 +2,7 @@ export type ModuleId =
   | 'overview'
   | 'todos'
   | 'reminders'
+  | 'academics'
   | 'yt-timeline'
   | 'notes'
   | 'tools'
@@ -82,6 +83,33 @@ export interface UpdateNoteInput {
 export interface CreateLinkInput {
   url: string;
   title?: string;
+}
+
+export type AitYear = 'FE' | 'SE' | 'TE' | 'BE';
+export type AitBranch = 'CE' | 'IT' | 'E&TC' | 'ME';
+
+export interface SyllabusUnit {
+  id: string;
+  unitNumber: string;
+  title: string;
+  hours: number;
+  completed: boolean;
+  ytSlot: string;
+  pdfSlot: string;
+}
+
+export interface SyllabusCourse {
+  code: string;
+  title: string;
+  credits: number;
+  units: SyllabusUnit[];
+}
+
+export interface StudentQuickLink {
+  id: string;
+  label: string;
+  endpointPath: string;
+  targetModule?: ModuleId;
 }
 
 export interface YtCourseItem {
