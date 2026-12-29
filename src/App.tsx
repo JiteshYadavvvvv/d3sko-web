@@ -98,6 +98,7 @@ export function App() {
   }, []);
 
   const surface = ROUTE_SURFACES[activeModule];
+  const isAbout = activeModule === 'about';
 
   useEffect(() => {
     document.body.style.backgroundColor = surface.bgHex;
@@ -159,11 +160,13 @@ export function App() {
       <div
         className={`flex min-h-screen flex-col transition-colors duration-300 ${surface.surfaceClass}`}
       >
-        <TopBar
-          activeModule={activeModule}
-          inkTone={surface.inkTone}
-          onSelectModule={handleSelectModule}
-        />
+        {!isAbout && (
+          <TopBar
+            activeModule={activeModule}
+            inkTone={surface.inkTone}
+            onSelectModule={handleSelectModule}
+          />
+        )}
 
         <main className="flex flex-1 flex-col">
           <AnimatePresence mode="wait">
@@ -266,16 +269,21 @@ export function App() {
                 transition={MODULE_SWITCH_TRANSITION}
                 className="flex flex-1 flex-col"
               >
-                <AboutView />
+                <AboutView
+                  activeModule={activeModule}
+                  onSelectModule={handleSelectModule}
+                />
               </motion.div>
             )}
           </AnimatePresence>
         </main>
 
-        <FooterRow
-          inkTone={surface.inkTone}
-          onSelectModule={handleSelectModule}
-        />
+        {!isAbout && (
+          <FooterRow
+            inkTone={surface.inkTone}
+            onSelectModule={handleSelectModule}
+          />
+        )}
       </div>
     </MotionConfig>
   );
