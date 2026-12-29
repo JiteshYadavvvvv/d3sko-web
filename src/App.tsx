@@ -6,6 +6,7 @@ import { AboutView } from './components/AboutView';
 import { CalendarStrip } from './components/CalendarStrip';
 import { FooterRow } from './components/FooterRow';
 import { ModuleStubView } from './components/ModuleStubView';
+import { NotesVaultView } from './components/NotesVaultView';
 import { PhysicsPlayground } from './components/PhysicsPlayground';
 import { RemindersView } from './components/RemindersView';
 import { TodosView } from './components/TodosView';
@@ -13,7 +14,7 @@ import { TopBar } from './components/TopBar';
 import { ALL_MODULES } from './data/mockWorkspace';
 import { api } from './lib/api';
 import { MODULE_SWITCH_TRANSITION } from './lib/motion';
-import type { ModuleId, ReminderItem, TodoItem } from './types/workspace';
+import type { ModuleId, ReminderItem, TodoItem, VaultItem } from './types/workspace';
 
 function resolveModuleFromPath(pathname: string): ModuleId {
   const clean = pathname.replace(/\/+$/, '') || '/';
@@ -35,6 +36,9 @@ export function App() {
   const [todos, setTodos] = useState<TodoItem[]>(() => api.todos.listSync());
   const [reminders, setReminders] = useState<ReminderItem[]>(() =>
     api.reminders.listSync(),
+  );
+  const [vaultItems, setVaultItems] = useState<VaultItem[]>(() =>
+    api.notes.listSync(),
   );
   const [selectedDate, setSelectedDate] = useState<string | null>(null);
 
@@ -171,9 +175,22 @@ export function App() {
               </motion.div>
             )}
 
-            {(activeModule === 'yt-timeline' ||
-              activeModule === 'notes' ||
-              activeModule === 'tools') && (
+            {activeModule === 'notes' && (
+              <motion.div
+                key="notes"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={MODULE_SWITCH_TRANSITION}
+              >
+                <NotesVaultView
+                  items={vaultItems}
+                  onItemsChange={setVaultItems}
+                />
+              </motion.div>
+            )}
+
+            {(activeModule === 'yt-timeline' || activeModule === 'tools') && (
               <motion.div
                 key={activeModule}
                 initial={{ opacity: 0, y: 10 }}

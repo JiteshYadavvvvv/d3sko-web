@@ -50,6 +50,40 @@ export interface CreateReminderInput {
   repeat: ReminderRepeat;
 }
 
+export type VaultEntryType = 'note' | 'link' | 'pdf';
+export type VaultFilter = 'all' | 'note' | 'link' | 'pdf';
+
+export interface VaultItem {
+  id: string;
+  type: VaultEntryType;
+  title: string;
+  preview: string;
+  content?: string;
+  url?: string;
+  domain?: string;
+  fileName?: string;
+  fileSizeBytes?: number;
+  storageBucket?: 'd3sko-notes';
+  storagePath?: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface CreateNoteInput {
+  title: string;
+  content: string;
+}
+
+export interface UpdateNoteInput {
+  title: string;
+  content: string;
+}
+
+export interface CreateLinkInput {
+  url: string;
+  title?: string;
+}
+
 export interface YtCourseItem {
   id: string;
   courseCode: string;
@@ -59,15 +93,6 @@ export interface YtCourseItem {
   totalLectures: number;
   currentTimestamp: string;
   nextTopic: string;
-}
-
-export interface NoteDocument {
-  id: string;
-  title: string;
-  format: 'PDF' | 'MD' | 'TEX';
-  course: string;
-  pagesOrLines: string;
-  updatedAt: string;
 }
 
 export interface StudentToolItem {

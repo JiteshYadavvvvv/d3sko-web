@@ -1,9 +1,9 @@
 import type {
   ModuleDefinition,
-  NoteDocument,
   ReminderItem,
   StudentToolItem,
   TodoItem,
+  VaultItem,
   YtCourseItem,
 } from '../types/workspace';
 
@@ -149,6 +149,63 @@ export const MOCK_REMINDERS: ReminderItem[] = [
   },
 ];
 
+export const MOCK_VAULT_ITEMS: VaultItem[] = [
+  {
+    id: 'vt-01',
+    type: 'note',
+    title: 'Raft Leader Completeness Invariant',
+    preview:
+      'Any leader elected in term T holds every committed entry from terms < T via log up-to-date voting.',
+    content:
+      'Any leader elected in term T holds every committed entry from terms < T.\n\n1. Election restriction ensures a candidate cannot win majority without at least as up-to-date a log as every voter in its quorum.\n2. Two majorities always intersect in at least one server.\n3. By induction on term number, the log matching property holds across all committed indices.',
+    createdAt: offsetDateTimeIso(-1, 14, 20),
+    updatedAt: offsetDateTimeIso(0, 11, 10),
+  },
+  {
+    id: 'vt-02',
+    type: 'link',
+    title: 'Attention Is All You Need — Paper',
+    preview: 'arxiv.org',
+    url: 'https://arxiv.org/abs/1706.03762',
+    domain: 'arxiv.org',
+    createdAt: offsetDateTimeIso(-2, 16, 0),
+    updatedAt: offsetDateTimeIso(-2, 16, 0),
+  },
+  {
+    id: 'vt-03',
+    type: 'note',
+    title: 'Singular Value Decomposition Intuition',
+    preview:
+      'Every linear map A = U Σ V^T decomposes into rotation in domain, axis scaling, and rotation in codomain.',
+    content:
+      'Every matrix A (m x n) factors as U Σ V^T.\n\n- Right singular vectors V: orthonormal basis for row space and null space.\n- Left singular vectors U: orthonormal basis for column space and left null space.\n- Best rank-k Frobenius approximation keeps the top k singular values.',
+    createdAt: offsetDateTimeIso(-3, 9, 45),
+    updatedAt: offsetDateTimeIso(-1, 18, 30),
+  },
+  {
+    id: 'vt-04',
+    type: 'link',
+    title: 'MIT 18.06 Linear Algebra Lectures',
+    preview: 'ocw.mit.edu',
+    url: 'https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/',
+    domain: 'ocw.mit.edu',
+    createdAt: offsetDateTimeIso(-5, 10, 15),
+    updatedAt: offsetDateTimeIso(-5, 10, 15),
+  },
+  {
+    id: 'vt-05',
+    type: 'pdf',
+    title: 'Boyd Convex Optimization Ch.04',
+    preview: 'Boyd_Convex_Optimization_Ch04.pdf · 1.8 MB',
+    fileName: 'Boyd_Convex_Optimization_Ch04.pdf',
+    fileSizeBytes: 1887436,
+    storageBucket: 'd3sko-notes',
+    storagePath: 'd3sko-notes/Boyd_Convex_Optimization_Ch04.pdf',
+    createdAt: offsetDateTimeIso(-4, 15, 0),
+    updatedAt: offsetDateTimeIso(-4, 15, 0),
+  },
+];
+
 export const MOCK_YT_COURSES: YtCourseItem[] = [
   {
     id: 'yt-01',
@@ -179,41 +236,6 @@ export const MOCK_YT_COURSES: YtCourseItem[] = [
     totalLectures: 20,
     currentTimestamp: '21:45 / 01:12:10',
     nextTopic: 'Lec 09 — Bias-Variance Tradeoffs',
-  },
-];
-
-export const MOCK_NOTES: NoteDocument[] = [
-  {
-    id: 'nt-01',
-    title: 'raft-consensus-invariants.md',
-    format: 'MD',
-    course: 'CS 341',
-    pagesOrLines: '412 lines',
-    updatedAt: '14m ago',
-  },
-  {
-    id: 'nt-02',
-    title: 'Boyd_Convex_Optimization_Ch04.pdf',
-    format: 'PDF',
-    course: 'MATH 301',
-    pagesOrLines: '48 pages',
-    updatedAt: '2h ago',
-  },
-  {
-    id: 'nt-03',
-    title: 'virtual-memory-page-tables.pdf',
-    format: 'PDF',
-    course: 'SYS 410',
-    pagesOrLines: '19 pages',
-    updatedAt: 'Yesterday',
-  },
-  {
-    id: 'nt-04',
-    title: 'spectral-theorem-cheatsheet.tex',
-    format: 'TEX',
-    course: 'MATH 18.06',
-    pagesOrLines: '128 lines',
-    updatedAt: '3d ago',
   },
 ];
 

@@ -1,20 +1,26 @@
 import {
-  MOCK_NOTES,
   MOCK_REMINDERS,
   MOCK_TODOS,
+  MOCK_VAULT_ITEMS,
   MOCK_YT_COURSES,
 } from '../data/mockWorkspace';
 import type {
+  CreateLinkInput,
+  CreateNoteInput,
   CreateReminderInput,
   CreateTodoInput,
-  NoteDocument,
   ReminderItem,
   TodoItem,
+  UpdateNoteInput,
+  VaultItem,
   YtCourseItem,
 } from '../types/workspace';
 
 const TODOS_STORAGE_KEY = 'd3sko:todos:v2';
 const REMINDERS_STORAGE_KEY = 'd3sko:reminders:v1';
+const NOTES_STORAGE_KEY = 'd3sko:notes:v1';
+
+const pdfSessionUrls = new Map<string, string>();
 
 export const API_BASE_URL: string =
   import.meta.env.NEXT_PUBLIC_API_URL?.trim() ||
@@ -80,6 +86,41 @@ function createId(prefix: string): string {
     return `${prefix}-${crypto.randomUUID().slice(0, 8)}`;
   }
   return `${prefix}-${Date.now().toString(36)}`;
+}
+
+export function extractDomain(rawUrl: string): {
+  normalizedUrl: string;
+  domain: string;
+} {
+  const trimmed = rawUrl.trim();
+  const normalizedUrl = /^https?:\/\//i.test(trimmed)
+    ? trimmed
+    : `https://${trimmed}`;
+  try {
+    const parsed = new URL(normalizedUrl);
+    return {
+      normalizedUrl: parsed.href,
+      domain: parsed.hostname.replace(/^www\./i, ''),
+    };
+  } catch {
+    return {
+      normalizedUrl,
+      domain: trimmed.split('/')[0] || 'link',
+    };
+  }
+}
+
+export function formatFileSize(bytes?: number): string {
+  if (!bytes || bytes <= 0) return 'PDF';
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(0)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+}
+
+function buildPreview(content: string): string {
+  const singleLine = content.replace(/\s+/g, ' ').trim();
+  if (!singleLine) return 'Empty note';
+  return singleLine.length > 110 ? `${singleLine.slice(0, 110)}…` : singleLine;
 }
 
 export const api = {
@@ -189,12 +230,116 @@ export const api = {
 
   notes: {
     endpoint: buildApiUrl('/api/notes'),
-    async list(): Promise<ApiStubResponse<NoteDocument[]>> {
+    storageBucket: 'd3sko-notes' as const,
+
+    listSync(): VaultItem[] {
+      return readStorage<VaultItem[]>(NOTES_STORAGE_KEY, MOCK_VAULT_ITEMS);
+    },
+
+    async list(): Promise<ApiStubResponse<VaultItem[]>> {
       return {
-        data: MOCK_NOTES,
-        source: 'stub',
+        data: this.listSync(),
+        source: 'local',
         endpoint: this.endpoint,
       };
+    },
+
+    async createNote(input: CreateNoteInput): Promise<VaultItem> {
+      const now = new Date().toISOString();
+      const created: VaultItem = {
+        id: createId('vt'),
+        type: 'note',
+        title: input.title.trim() || 'Untitled Note',
+        content: input.content,
+        preview: buildPreview(input.content),
+        createdAt: now,
+        updatedAt: now,
+      };
+      const next = [created, ...this.listSync()];
+      writeStorage(NOTES_STORAGE_KEY, next);
+      return created;
+    },
+
+    async updateNote(id: string, input: UpdateNoteInput): Promise<VaultItem[]> {
+      const now = new Date().toISOString();
+      const next = this.listSync().map((item) =>
+        item.id === id
+          ? {
+              ...item,
+              title: input.title.trim() || 'Untitled Note',
+              content: input.content,
+              preview: buildPreview(input.content),
+              updatedAt: now,
+            }
+          : item,
+      );
+      writeStorage(NOTES_STORAGE_KEY, next);
+      return next;
+    },
+
+    async createLink(input: CreateLinkInput): Promise<VaultItem> {
+      const { normalizedUrl, domain } = extractDomain(input.url);
+      const now = new Date().toISOString();
+      const created: VaultItem = {
+        id: createId('vt'),
+        type: 'link',
+        title: input.title?.trim() || domain.toUpperCase(),
+        preview: domain,
+        url: normalizedUrl,
+        domain,
+        createdAt: now,
+        updatedAt: now,
+      };
+      const next = [created, ...this.listSync()];
+      writeStorage(NOTES_STORAGE_KEY, next);
+      return created;
+    },
+
+    async uploadPdf(file: File): Promise<VaultItem> {
+      const id = createId('vt');
+      const now = new Date().toISOString();
+      const objectUrl = URL.createObjectURL(file);
+      pdfSessionUrls.set(id, objectUrl);
+
+      const cleanTitle = file.name.replace(/\.pdf$/i, '');
+      const created: VaultItem = {
+        id,
+        type: 'pdf',
+        title: cleanTitle,
+        preview: `${file.name} · ${formatFileSize(file.size)}`,
+        fileName: file.name,
+        fileSizeBytes: file.size,
+        storageBucket: this.storageBucket,
+        storagePath: `${this.storageBucket}/${id}/${file.name}`,
+        createdAt: now,
+        updatedAt: now,
+      };
+      const next = [created, ...this.listSync()];
+      writeStorage(NOTES_STORAGE_KEY, next);
+      return created;
+    },
+
+    attachPdfSessionFile(id: string, file: File): string {
+      const existing = pdfSessionUrls.get(id);
+      if (existing) URL.revokeObjectURL(existing);
+      const objectUrl = URL.createObjectURL(file);
+      pdfSessionUrls.set(id, objectUrl);
+      return objectUrl;
+    },
+
+    getPdfObjectUrl(id: string): string | null {
+      return pdfSessionUrls.get(id) ?? null;
+    },
+
+    async remove(id: string): Promise<VaultItem[]> {
+      const existingUrl = pdfSessionUrls.get(id);
+      if (existingUrl) {
+        URL.revokeObjectURL(existingUrl);
+        pdfSessionUrls.delete(id);
+      }
+      const next = this.listSync().filter((item) => item.id !== id);
+      writeStorage(NOTES_STORAGE_KEY, next);
+      return next;
     },
   },
 } as const;

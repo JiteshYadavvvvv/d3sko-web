@@ -1,14 +1,10 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import {
-  MOCK_NOTES,
-  MOCK_TOOLS,
-  MOCK_YT_COURSES,
-} from '../data/mockWorkspace';
+import { MOCK_TOOLS, MOCK_YT_COURSES } from '../data/mockWorkspace';
 import { EDITORIAL_EASE, gsap } from '../lib/gsap';
 
-export type StubModuleId = 'yt-timeline' | 'notes' | 'tools';
+export type StubModuleId = 'yt-timeline' | 'tools';
 
 interface ModuleStubViewProps {
   moduleId: StubModuleId;
@@ -16,7 +12,6 @@ interface ModuleStubViewProps {
 
 const TITLES: Record<StubModuleId, string> = {
   'yt-timeline': 'YT TIMELINE',
-  notes: 'NOTES',
   tools: 'TOOLS',
 };
 
@@ -40,31 +35,20 @@ export function ModuleStubView({ moduleId }: ModuleStubViewProps) {
     return () => ctx.revert();
   }, [moduleId]);
 
-  const rows = (() => {
-    switch (moduleId) {
-      case 'yt-timeline':
-        return MOCK_YT_COURSES.map((item) => ({
+  const rows =
+    moduleId === 'yt-timeline'
+      ? MOCK_YT_COURSES.map((item) => ({
           id: item.id,
           primary: `${item.courseCode} — ${item.title}`,
           secondary: item.nextTopic,
           meta: item.currentTimestamp,
-        }));
-      case 'notes':
-        return MOCK_NOTES.map((item) => ({
-          id: item.id,
-          primary: item.title,
-          secondary: `${item.course} · ${item.pagesOrLines}`,
-          meta: item.format,
-        }));
-      case 'tools':
-        return MOCK_TOOLS.map((item) => ({
+        }))
+      : MOCK_TOOLS.map((item) => ({
           id: item.id,
           primary: item.name,
           secondary: item.status,
           meta: item.metric,
         }));
-    }
-  })();
 
   return (
     <section
