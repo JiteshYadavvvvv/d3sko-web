@@ -21,6 +21,7 @@ import { EDITORIAL_EASE, ScrollTrigger, gsap } from '../lib/gsap';
 import { TACTILE_SPRING } from '../lib/motion';
 import type { ModuleId, TodoItem } from '../types/workspace';
 import { CalendarStrip } from './CalendarStrip';
+import { EditorialDeskSculpture } from './EditorialDeskSculpture';
 import { PhysicsPlayground } from './PhysicsPlayground';
 
 interface HomeShowcaseViewProps {
@@ -73,8 +74,8 @@ export function HomeShowcaseView({
         if (!el) return;
         ScrollTrigger.create({
           trigger: el,
-          start: 'top 15%',
-          end: 'bottom 15%',
+          start: 'top 68px',
+          end: 'bottom 68px',
           onEnter: () => onHeaderToneChange(tone),
           onEnterBack: () => onHeaderToneChange(tone),
         });
@@ -142,7 +143,7 @@ export function HomeShowcaseView({
     <div ref={containerRef} className="w-full">
       <div
         ref={slide1Ref}
-        className="flex min-h-screen w-full flex-col justify-between bg-[#FF5D00] pt-16 text-[#000000]"
+        className="flex min-h-screen w-full flex-col justify-between bg-[#FF5D00] pt-20 pb-8 text-[#000000]"
       >
         <PhysicsPlayground
           todos={todos}
@@ -160,11 +161,11 @@ export function HomeShowcaseView({
 
       <section
         ref={slide2Ref}
-        className="flex min-h-screen w-full items-center bg-[#F7F7F5] px-5 py-24 text-[#111111] sm:px-8 lg:px-12"
+        className="flex min-h-screen w-full items-center bg-[#F7F7F5] px-5 pt-28 pb-24 text-[#111111] sm:px-8 lg:px-12"
       >
-        <div className="mx-auto w-full max-w-[1600px]">
-          <div className="max-w-3xl">
-            <h2 className="font-display text-[clamp(3rem,7.2vw,6.25rem)] font-bold leading-[0.94] tracking-[-0.045em] text-[#111111]">
+        <div className="mx-auto grid w-full max-w-[1600px] grid-cols-1 items-center gap-14 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-6">
+            <h2 className="font-display text-[clamp(3rem,6.4vw,5.75rem)] font-bold leading-[0.94] tracking-[-0.045em] text-[#111111]">
               <span className="block overflow-hidden pb-1">
                 <span className="slide2-reveal block">Built for</span>
               </span>
@@ -191,12 +192,16 @@ export function HomeShowcaseView({
               </motion.button>
             </div>
           </div>
+
+          <div className="lg:col-span-6">
+            <EditorialDeskSculpture />
+          </div>
         </div>
       </section>
 
       <section
         ref={slide3Ref}
-        className="flex min-h-screen w-full items-center bg-[#C8332B] px-5 py-24 text-[#FFFFFF] sm:px-8 lg:px-12"
+        className="flex min-h-screen w-full items-center bg-[#C8332B] px-5 pt-28 pb-24 text-[#FFFFFF] sm:px-8 lg:px-12"
       >
         <div className="mx-auto grid w-full max-w-[1600px] grid-cols-1 items-center gap-14 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-6">
@@ -256,7 +261,7 @@ export function HomeShowcaseView({
         ref={slide4Ref}
         className="relative grid min-h-screen w-full grid-cols-1 bg-[#000000] text-[#FFFFFF] lg:h-screen lg:grid-cols-2"
       >
-        <div className="flex flex-col justify-between px-5 pt-24 pb-8 sm:px-8 lg:px-12 lg:pt-28 lg:pb-10">
+        <div className="flex flex-col justify-between px-5 pt-28 pb-8 sm:px-8 lg:px-12 lg:pt-28 lg:pb-10">
           <div className="my-auto max-w-lg py-10 lg:py-0">
             <h2 className="font-display text-[clamp(2.75rem,5.4vw,4.75rem)] font-bold leading-[0.95] tracking-[-0.04em] text-[#FFFFFF]">
               <span className="block overflow-hidden pb-1">
