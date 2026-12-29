@@ -1,21 +1,10 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { MOCK_TOOLS, MOCK_YT_COURSES } from '../data/mockWorkspace';
+import { MOCK_YT_COURSES } from '../data/mockWorkspace';
 import { EDITORIAL_EASE, gsap } from '../lib/gsap';
 
-export type StubModuleId = 'yt-timeline' | 'tools';
-
-interface ModuleStubViewProps {
-  moduleId: StubModuleId;
-}
-
-const TITLES: Record<StubModuleId, string> = {
-  'yt-timeline': 'YT TIMELINE',
-  tools: 'TOOLS',
-};
-
-export function ModuleStubView({ moduleId }: ModuleStubViewProps) {
+export function ModuleStubView() {
   const containerRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -33,50 +22,35 @@ export function ModuleStubView({ moduleId }: ModuleStubViewProps) {
     }, containerRef);
 
     return () => ctx.revert();
-  }, [moduleId]);
-
-  const rows =
-    moduleId === 'yt-timeline'
-      ? MOCK_YT_COURSES.map((item) => ({
-          id: item.id,
-          primary: `${item.courseCode} — ${item.title}`,
-          secondary: item.nextTopic,
-          meta: item.currentTimestamp,
-        }))
-      : MOCK_TOOLS.map((item) => ({
-          id: item.id,
-          primary: item.name,
-          secondary: item.status,
-          meta: item.metric,
-        }));
+  }, []);
 
   return (
     <section
       ref={containerRef}
       className="mx-auto w-full max-w-[1600px] px-5 pt-6 pb-16 sm:px-8 lg:px-12"
     >
-      <div className="stub-reveal mb-8 border-b border-[#000000]/25 pb-6">
+      <div className="stub-reveal mb-8 border-b border-[#FFFFFF]/20 pb-6">
         <h1 className="font-display text-[clamp(2.8rem,6.5vw,5.5rem)] font-bold uppercase leading-[0.88] tracking-[-0.045em] text-[#FFFFFF]">
-          {TITLES[moduleId]}
+          YT TIMELINE
         </h1>
       </div>
 
-      <div className="divide-y divide-[#000000]/18">
-        {rows.map((row) => (
+      <div className="divide-y divide-[#FFFFFF]/15">
+        {MOCK_YT_COURSES.map((item) => (
           <div
-            key={row.id}
+            key={item.id}
             className="stub-reveal flex flex-col justify-between gap-2 py-5 sm:flex-row sm:items-center"
           >
             <div>
               <h2 className="font-display text-xl font-bold uppercase tracking-[-0.02em] text-[#FFFFFF]">
-                {row.primary}
+                {item.courseCode} — {item.title}
               </h2>
-              <p className="mt-1 font-sans text-xs font-semibold uppercase text-[#000000]/75">
-                {row.secondary}
+              <p className="mt-1 font-sans text-xs font-semibold uppercase text-[#FFFFFF]/60">
+                {item.nextTopic}
               </p>
             </div>
-            <span className="font-display text-sm font-bold tabular-nums text-[#000000] uppercase">
-              {row.meta}
+            <span className="font-display text-sm font-bold tabular-nums text-[#FF5D00] uppercase">
+              {item.currentTimestamp}
             </span>
           </div>
         ))}

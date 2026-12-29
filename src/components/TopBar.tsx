@@ -7,23 +7,24 @@ import type { ModuleId } from '../types/workspace';
 
 interface TopBarProps {
   activeModule: ModuleId;
-  darkSurface: boolean;
+  inkTone: 'black' | 'white';
   onSelectModule: (id: ModuleId) => void;
 }
 
 export function TopBar({
   activeModule,
-  darkSurface,
+  inkTone,
   onSelectModule,
 }: TopBarProps) {
-  const inkColor = darkSurface ? 'text-[#FFFFFF]' : 'text-[#000000]';
-  const mutedInk = darkSurface
-    ? 'text-[#FFFFFF]/65 hover:text-[#FFFFFF]'
-    : 'text-[#000000]/75 hover:text-[#000000]';
-  const underlineColor = darkSurface ? 'bg-[#FFFFFF]' : 'bg-[#000000]';
+  const isWhite = inkTone === 'white';
+  const inkColor = isWhite ? 'text-[#FFFFFF]' : 'text-[#000000]';
+  const mutedInk = isWhite
+    ? 'text-[#FFFFFF]/60 hover:text-[#FFFFFF]'
+    : 'text-[#000000]/70 hover:text-[#000000]';
+  const underlineColor = isWhite ? 'bg-[#FFFFFF]' : 'bg-[#000000]';
 
   return (
-    <header className="relative z-40 w-full">
+    <header className="sticky top-0 z-40 w-full transition-colors duration-300">
       <div className="mx-auto flex max-w-[1600px] flex-wrap items-baseline justify-between gap-x-8 gap-y-3 px-5 py-5 sm:px-8 sm:py-6 lg:px-12">
         <motion.button
           type="button"
@@ -31,7 +32,7 @@ export function TopBar({
           whileHover={{ x: 2 }}
           whileTap={{ scale: 0.97 }}
           transition={TACTILE_SPRING}
-          className={`font-display text-2xl font-bold tracking-[-0.045em] focus:outline-none sm:text-[28px] ${inkColor}`}
+          className={`font-display text-2xl font-bold tracking-[-0.045em] transition-colors duration-300 focus:outline-none sm:text-[28px] ${inkColor}`}
         >
           d3sko
         </motion.button>
@@ -46,7 +47,7 @@ export function TopBar({
                     <button
                       type="button"
                       onClick={() => onSelectModule(item.id)}
-                      className={`relative pb-1 font-sans text-sm font-medium tracking-[-0.01em] transition-colors focus:outline-none sm:text-[15px] ${
+                      className={`relative pb-1 font-sans text-sm font-medium tracking-[-0.01em] transition-colors duration-300 focus:outline-none sm:text-[15px] ${
                         isActive ? `${inkColor} font-semibold` : mutedInk
                       }`}
                     >

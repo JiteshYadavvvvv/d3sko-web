@@ -6,13 +6,14 @@ import { TACTILE_SPRING } from '../lib/motion';
 import type { ModuleId } from '../types/workspace';
 
 interface FooterRowProps {
-  darkSurface: boolean;
+  inkTone: 'black' | 'white';
   onSelectModule: (id: ModuleId) => void;
 }
 
-export function FooterRow({ darkSurface, onSelectModule }: FooterRowProps) {
-  const textColor = darkSurface ? 'text-[#FFFFFF]/70' : 'text-[#000000]/80';
-  const hoverColor = darkSurface ? 'hover:text-[#FFFFFF]' : 'hover:text-[#000000]';
+export function FooterRow({ inkTone, onSelectModule }: FooterRowProps) {
+  const isWhite = inkTone === 'white';
+  const textColor = isWhite ? 'text-[#FFFFFF]/65' : 'text-[#000000]/80';
+  const hoverColor = isWhite ? 'hover:text-[#FFFFFF]' : 'hover:text-[#000000]';
 
   const toolLinks: { id: ModuleId; label: string; Icon: typeof Github }[] = [
     { id: 'todos', label: 'Tasks', Icon: Terminal },
@@ -22,9 +23,9 @@ export function FooterRow({ darkSurface, onSelectModule }: FooterRowProps) {
   ];
 
   return (
-    <footer className="w-full">
+    <footer className="w-full transition-colors duration-300">
       <div className="mx-auto flex max-w-[1600px] flex-col items-start justify-between gap-3 px-5 py-5 sm:flex-row sm:items-center sm:px-8 lg:px-12">
-        <div className={`flex items-center gap-1.5 font-sans text-xs font-medium ${textColor}`}>
+        <div className={`flex items-center gap-1.5 font-sans text-xs font-medium transition-colors duration-300 ${textColor}`}>
           <span>© d3sko 2026</span>
           <span>|</span>
           <button

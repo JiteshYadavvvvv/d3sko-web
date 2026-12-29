@@ -10,14 +10,60 @@ import { NotesVaultView } from './components/NotesVaultView';
 import { PhysicsPlayground } from './components/PhysicsPlayground';
 import { RemindersView } from './components/RemindersView';
 import { TodosView } from './components/TodosView';
+import { ToolsView } from './components/ToolsView';
 import { TopBar } from './components/TopBar';
 import { ALL_MODULES } from './data/mockWorkspace';
 import { api } from './lib/api';
 import { MODULE_SWITCH_TRANSITION } from './lib/motion';
 import type { ModuleId, ReminderItem, TodoItem, VaultItem } from './types/workspace';
 
+interface RouteSurface {
+  bgHex: string;
+  surfaceClass: string;
+  inkTone: 'black' | 'white';
+}
+
+const ROUTE_SURFACES: Record<ModuleId, RouteSurface> = {
+  overview: {
+    bgHex: '#FF5D00',
+    surfaceClass: 'bg-[#FF5D00] text-[#000000]',
+    inkTone: 'black',
+  },
+  notes: {
+    bgHex: '#F4F2EE',
+    surfaceClass: 'bg-[#F4F2EE] text-[#0a0a0a]',
+    inkTone: 'black',
+  },
+  todos: {
+    bgHex: '#000000',
+    surfaceClass: 'bg-[#000000] text-[#FFFFFF]',
+    inkTone: 'white',
+  },
+  reminders: {
+    bgHex: '#000000',
+    surfaceClass: 'bg-[#000000] text-[#FFFFFF]',
+    inkTone: 'white',
+  },
+  'yt-timeline': {
+    bgHex: '#000000',
+    surfaceClass: 'bg-[#000000] text-[#FFFFFF]',
+    inkTone: 'white',
+  },
+  tools: {
+    bgHex: '#000000',
+    surfaceClass: 'bg-[#000000] text-[#FFFFFF]',
+    inkTone: 'white',
+  },
+  about: {
+    bgHex: '#000000',
+    surfaceClass: 'bg-[#000000] text-[#FFFFFF]',
+    inkTone: 'white',
+  },
+};
+
 function resolveModuleFromPath(pathname: string): ModuleId {
   const clean = pathname.replace(/\/+$/, '') || '/';
+  if (clean === '/yt-timeline') return 'yt-timeline';
   const match = ALL_MODULES.find((mod) => mod.path === clean);
   return match ? match.id : 'overview';
 }
@@ -51,11 +97,12 @@ export function App() {
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
-  const isAbout = activeModule === 'about';
+  const surface = ROUTE_SURFACES[activeModule];
 
   useEffect(() => {
-    document.body.style.backgroundColor = isAbout ? '#000000' : '#FF5D00';
-  }, [isAbout]);
+    document.body.style.backgroundColor = surface.bgHex;
+    document.documentElement.style.backgroundColor = surface.bgHex;
+  }, [surface.bgHex]);
 
   const handleSelectModule = (id: ModuleId) => {
     setActiveModule(id);
@@ -110,15 +157,11 @@ export function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div
-        className={`flex min-h-screen flex-col transition-colors duration-300 ${
-          isAbout
-            ? 'bg-[#000000] text-[#FFFFFF]'
-            : 'bg-[#FF5D00] text-[#000000]'
-        }`}
+        className={`flex min-h-screen flex-col transition-colors duration-300 ${surface.surfaceClass}`}
       >
         <TopBar
           activeModule={activeModule}
-          darkSurface={isAbout}
+          inkTone={surface.inkTone}
           onSelectModule={handleSelectModule}
         />
 
@@ -190,15 +233,27 @@ export function App() {
               </motion.div>
             )}
 
-            {(activeModule === 'yt-timeline' || activeModule === 'tools') && (
+            {activeModule === 'yt-timeline' && (
               <motion.div
-                key={activeModule}
+                key="yt-timeline"
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={MODULE_SWITCH_TRANSITION}
               >
-                <ModuleStubView moduleId={activeModule} />
+                <ModuleStubView />
+              </motion.div>
+            )}
+
+            {activeModule === 'tools' && (
+              <motion.div
+                key="tools"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={MODULE_SWITCH_TRANSITION}
+              >
+                <ToolsView />
               </motion.div>
             )}
 
@@ -218,7 +273,7 @@ export function App() {
         </main>
 
         <FooterRow
-          darkSurface={isAbout}
+          inkTone={surface.inkTone}
           onSelectModule={handleSelectModule}
         />
       </div>

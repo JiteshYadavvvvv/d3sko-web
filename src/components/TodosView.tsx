@@ -185,7 +185,7 @@ export function TodosView({ todos, onTodosChange }: TodosViewProps) {
       ref={containerRef}
       className="mx-auto w-full max-w-[1600px] px-5 pt-6 pb-16 sm:px-8 lg:px-12"
     >
-      <div className="todo-col-reveal mb-8 grid grid-cols-1 gap-6 border-b border-[#000000]/25 pb-6 lg:grid-cols-12 lg:items-end">
+      <div className="todo-col-reveal mb-8 grid grid-cols-1 gap-6 border-b border-[#FFFFFF]/20 pb-6 lg:grid-cols-12 lg:items-end">
         <div className="lg:col-span-7">
           <h1 className="font-display text-[clamp(2.8rem,6.5vw,5.5rem)] font-bold uppercase leading-[0.88] tracking-[-0.045em] text-[#FFFFFF]">
             TASKS
@@ -193,19 +193,19 @@ export function TodosView({ todos, onTodosChange }: TodosViewProps) {
         </div>
 
         <div className="lg:col-span-5">
-          <div className="mb-2 flex items-baseline justify-between font-sans text-xs font-semibold uppercase text-[#000000]">
+          <div className="mb-2 flex items-baseline justify-between font-sans text-xs font-semibold uppercase text-[#FFFFFF]/75">
             <span>Progress</span>
-            <span className="tabular-nums">
+            <span className="tabular-nums text-[#FFFFFF]">
               {stats.completed} / {stats.total} ({stats.percent}%)
             </span>
           </div>
-          <div className="h-[3px] w-full overflow-hidden bg-[#000000]/20">
+          <div className="h-[3px] w-full overflow-hidden bg-[#FFFFFF]/15">
             <motion.div
               initial={false}
               animate={{ scaleX: stats.percent / 100 }}
               transition={WEIGHTED_SPRING}
               style={{ transformOrigin: 'left center' }}
-              className="h-full w-full bg-[#FFFFFF]"
+              className="h-full w-full bg-[#FF5D00]"
             />
           </div>
         </div>
@@ -213,10 +213,10 @@ export function TodosView({ todos, onTodosChange }: TodosViewProps) {
 
       <form
         onSubmit={handleAddTodo}
-        className="todo-col-reveal mb-10 grid grid-cols-1 gap-5 border-b border-[#000000]/25 pb-6 md:grid-cols-12 md:items-end"
+        className="todo-col-reveal mb-10 grid grid-cols-1 gap-5 border-b border-[#FFFFFF]/20 pb-6 md:grid-cols-12 md:items-end"
       >
         <div className="md:col-span-5">
-          <label className="mb-1 block font-sans text-[11px] font-semibold uppercase tracking-[0.04em] text-[#000000]/75">
+          <label className="mb-1 block font-sans text-[11px] font-semibold uppercase tracking-[0.04em] text-[#FFFFFF]/55">
             Task
           </label>
           <input
@@ -225,12 +225,12 @@ export function TodosView({ todos, onTodosChange }: TodosViewProps) {
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             placeholder="Write a task or study goal..."
-            className="h-10 w-full border-b-2 border-[#000000]/40 bg-transparent font-sans text-base font-medium text-[#FFFFFF] placeholder:text-[#FFFFFF]/60 focus:border-[#FFFFFF] focus:outline-none"
+            className="h-10 w-full border-b border-[#FFFFFF]/30 bg-transparent font-sans text-base font-medium text-[#FFFFFF] placeholder:text-[#FFFFFF]/35 focus:border-[#FF5D00] focus:outline-none"
           />
         </div>
 
         <div className="md:col-span-2">
-          <label className="mb-1 block font-sans text-[11px] font-semibold uppercase tracking-[0.04em] text-[#000000]/75">
+          <label className="mb-1 block font-sans text-[11px] font-semibold uppercase tracking-[0.04em] text-[#FFFFFF]/55">
             Tag
           </label>
           <input
@@ -238,25 +238,25 @@ export function TodosView({ todos, onTodosChange }: TodosViewProps) {
             value={tag}
             onChange={(e) => setTag(e.target.value)}
             placeholder="CS 341"
-            className="h-10 w-full border-b-2 border-[#000000]/40 bg-transparent font-sans text-sm font-semibold uppercase text-[#FFFFFF] placeholder:text-[#FFFFFF]/60 focus:border-[#FFFFFF] focus:outline-none"
+            className="h-10 w-full border-b border-[#FFFFFF]/30 bg-transparent font-sans text-sm font-semibold uppercase text-[#FFFFFF] placeholder:text-[#FFFFFF]/35 focus:border-[#FF5D00] focus:outline-none"
           />
         </div>
 
         <div className="md:col-span-2">
-          <label className="mb-1 block font-sans text-[11px] font-semibold uppercase tracking-[0.04em] text-[#000000]/75">
+          <label className="mb-1 block font-sans text-[11px] font-semibold uppercase tracking-[0.04em] text-[#FFFFFF]/55">
             Due Date
           </label>
           <input
             type="date"
             value={dueDate}
             onChange={(e) => setDueDate(e.target.value)}
-            className="h-10 w-full border-b-2 border-[#000000]/40 bg-transparent font-sans text-sm font-semibold text-[#000000] focus:border-[#000000] focus:outline-none"
+            className="h-10 w-full border-b border-[#FFFFFF]/30 bg-transparent font-sans text-sm font-semibold text-[#FFFFFF] [color-scheme:dark] focus:border-[#FF5D00] focus:outline-none"
           />
         </div>
 
         <div className="flex items-end justify-between gap-4 md:col-span-3">
           <div>
-            <span className="mb-1 block font-sans text-[11px] font-semibold uppercase tracking-[0.04em] text-[#000000]/75">
+            <span className="mb-1 block font-sans text-[11px] font-semibold uppercase tracking-[0.04em] text-[#FFFFFF]/55">
               Priority
             </span>
             <div className="flex h-10 items-center gap-3">
@@ -269,8 +269,8 @@ export function TodosView({ todos, onTodosChange }: TodosViewProps) {
                     onClick={() => setPriority(option.id)}
                     className={`font-sans text-xs font-bold uppercase transition-colors focus:outline-none ${
                       selected
-                        ? 'text-[#FFFFFF] underline decoration-2 underline-offset-4'
-                        : 'text-[#000000]/70 hover:text-[#000000]'
+                        ? 'text-[#FF5D00] underline decoration-2 underline-offset-4'
+                        : 'text-[#FFFFFF]/55 hover:text-[#FFFFFF]'
                     }`}
                   >
                     {option.label}
@@ -285,7 +285,7 @@ export function TodosView({ todos, onTodosChange }: TodosViewProps) {
             whileHover={{ x: 2 }}
             whileTap={{ scale: 0.96 }}
             transition={TACTILE_SPRING}
-            className="h-10 bg-[#000000] px-5 font-display text-xs font-bold tracking-[0.08em] text-[#FFFFFF] uppercase transition-opacity hover:opacity-85"
+            className="h-10 bg-[#FF5D00] px-5 font-display text-xs font-bold tracking-[0.08em] text-[#000000] uppercase transition-opacity hover:opacity-90"
           >
             Add
           </motion.button>
@@ -293,7 +293,7 @@ export function TodosView({ todos, onTodosChange }: TodosViewProps) {
       </form>
 
       <div className="todo-col-reveal">
-        <div className="mb-4 border-b border-[#000000]/20">
+        <div className="mb-4 border-b border-[#FFFFFF]/20">
           <LayoutGroup id="todo-filter-tabs">
             <div className="no-scrollbar flex items-center gap-6 overflow-x-auto">
               {FILTERS.map((tab) => {
@@ -304,7 +304,7 @@ export function TodosView({ todos, onTodosChange }: TodosViewProps) {
                     type="button"
                     onClick={() => setFilter(tab.id)}
                     className={`relative shrink-0 pb-3 font-sans text-sm font-semibold whitespace-nowrap transition-colors focus:outline-none ${
-                      isActive ? 'text-[#000000]' : 'text-[#000000]/55 hover:text-[#000000]'
+                      isActive ? 'text-[#FFFFFF]' : 'text-[#FFFFFF]/45 hover:text-[#FFFFFF]'
                     }`}
                   >
                     <span>
@@ -314,7 +314,7 @@ export function TodosView({ todos, onTodosChange }: TodosViewProps) {
                       <motion.span
                         layoutId="todo-filter-underline"
                         transition={WEIGHTED_SPRING}
-                        className="absolute right-0 bottom-0 left-0 h-[2px] bg-[#000000]"
+                        className="absolute right-0 bottom-0 left-0 h-[2px] bg-[#FF5D00]"
                       />
                     )}
                   </button>
@@ -324,7 +324,7 @@ export function TodosView({ todos, onTodosChange }: TodosViewProps) {
           </LayoutGroup>
         </div>
 
-        <div className="divide-y divide-[#000000]/18">
+        <div className="divide-y divide-[#FFFFFF]/15">
           <AnimatePresence mode="popLayout" initial={false}>
             {filteredTodos.length === 0 ? (
               <motion.div
@@ -334,7 +334,7 @@ export function TodosView({ todos, onTodosChange }: TodosViewProps) {
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 transition={WEIGHTED_SPRING}
-                className="py-12 font-sans text-sm font-medium text-[#000000]/70"
+                className="py-12 font-sans text-sm font-medium text-[#FFFFFF]/55"
               >
                 Nothing in this view yet.
               </motion.div>
@@ -356,10 +356,10 @@ export function TodosView({ todos, onTodosChange }: TodosViewProps) {
                       whileTap={{ scale: 0.9 }}
                       transition={TACTILE_SPRING}
                       aria-label={todo.completed ? 'Mark as active' : 'Mark as completed'}
-                      className={`flex h-5 w-5 shrink-0 items-center justify-center border-2 transition-colors ${
+                      className={`flex h-5 w-5 shrink-0 items-center justify-center border transition-colors ${
                         todo.completed
-                          ? 'border-[#000000] bg-[#000000] text-[#FFFFFF]'
-                          : 'border-[#000000]/65 bg-transparent hover:border-[#000000]'
+                          ? 'border-[#FF5D00] bg-[#FF5D00] text-[#000000]'
+                          : 'border-[#FFFFFF]/50 bg-transparent hover:border-[#FFFFFF]'
                       }`}
                     >
                       <AnimatePresence initial={false}>
@@ -385,7 +385,7 @@ export function TodosView({ todos, onTodosChange }: TodosViewProps) {
                       <span
                         className={`block truncate font-display text-lg font-bold uppercase tracking-[-0.02em] sm:text-xl ${
                           todo.completed
-                            ? 'text-[#000000]/45 line-through'
+                            ? 'text-[#FFFFFF]/35 line-through'
                             : 'text-[#FFFFFF]'
                         }`}
                       >
@@ -395,17 +395,17 @@ export function TodosView({ todos, onTodosChange }: TodosViewProps) {
                   </div>
 
                   <div className="flex shrink-0 items-center justify-between gap-5 pl-9 font-sans text-xs font-semibold uppercase sm:justify-end sm:pl-0">
-                    <span className="text-[#000000]/80">{todo.tag}</span>
+                    <span className="text-[#FFFFFF]/65">{todo.tag}</span>
                     <span
                       className={
                         todo.priority === 'high'
-                          ? 'text-[#FFFFFF]'
-                          : 'text-[#000000]/65'
+                          ? 'text-[#FF5D00]'
+                          : 'text-[#FFFFFF]/50'
                       }
                     >
                       {todo.priority}
                     </span>
-                    <span className="min-w-[70px] text-right tabular-nums text-[#000000]">
+                    <span className="min-w-[70px] text-right tabular-nums text-[#FFFFFF]/80">
                       {formatDueDate(todo.dueDate)}
                     </span>
                     <motion.button
@@ -415,7 +415,7 @@ export function TodosView({ todos, onTodosChange }: TodosViewProps) {
                       whileTap={{ scale: 0.9 }}
                       transition={TACTILE_SPRING}
                       aria-label={`Delete ${todo.title}`}
-                      className="text-[#000000]/60 transition-colors hover:text-[#000000]"
+                      className="text-[#FFFFFF]/45 transition-colors hover:text-[#FFFFFF]"
                     >
                       <Trash2 className="h-4 w-4" />
                     </motion.button>

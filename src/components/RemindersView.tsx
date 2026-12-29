@@ -228,7 +228,7 @@ export function RemindersView({
       ref={containerRef}
       className="mx-auto w-full max-w-[1600px] px-5 pt-6 pb-16 sm:px-8 lg:px-12"
     >
-      <div className="reminder-col-reveal mb-10 grid grid-cols-1 gap-6 border-b border-[#000000]/25 pb-6 lg:grid-cols-12 lg:items-end">
+      <div className="reminder-col-reveal mb-10 grid grid-cols-1 gap-6 border-b border-[#FFFFFF]/20 pb-6 lg:grid-cols-12 lg:items-end">
         <div className="lg:col-span-7">
           <h1 className="font-display text-[clamp(2.8rem,6.5vw,5.5rem)] font-bold uppercase leading-[0.88] tracking-[-0.045em] text-[#FFFFFF]">
             REMINDERS
@@ -236,10 +236,10 @@ export function RemindersView({
         </div>
 
         <div className="flex flex-wrap items-baseline justify-between gap-3 lg:col-span-5 lg:justify-end">
-          <span className="font-sans text-xs font-semibold uppercase text-[#000000]/75">
+          <span className="font-sans text-xs font-semibold uppercase text-[#FFFFFF]/65">
             {grouped.nextActive ? grouped.nextActive.title : 'All clear'}
           </span>
-          <span className="bg-[#000000] px-3 py-1 font-display text-sm font-bold tracking-[0.06em] tabular-nums text-[#FFFFFF] uppercase">
+          <span className="bg-[#FF5D00] px-3 py-1 font-display text-sm font-bold tracking-[0.06em] tabular-nums text-[#000000] uppercase">
             {grouped.nextActive
               ? formatCountdown(grouped.nextActive.remindAt, nowMs)
               : 'STANDBY'}
@@ -252,12 +252,12 @@ export function RemindersView({
           onSubmit={handleAddReminder}
           className="reminder-col-reveal space-y-5 lg:col-span-4"
         >
-          <h2 className="font-display text-xl font-bold uppercase tracking-[-0.02em] text-[#000000]">
+          <h2 className="font-display text-xl font-bold uppercase tracking-[-0.02em] text-[#FFFFFF]">
             New Reminder
           </h2>
 
           <div>
-            <label className="mb-1 block font-sans text-[11px] font-semibold uppercase tracking-[0.04em] text-[#000000]/75">
+            <label className="mb-1 block font-sans text-[11px] font-semibold uppercase tracking-[0.04em] text-[#FFFFFF]/55">
               Title
             </label>
             <input
@@ -266,12 +266,12 @@ export function RemindersView({
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="e.g. Lab 04 submission..."
-              className="h-10 w-full border-b-2 border-[#000000]/40 bg-transparent font-sans text-base font-medium text-[#FFFFFF] placeholder:text-[#FFFFFF]/60 focus:border-[#FFFFFF] focus:outline-none"
+              className="h-10 w-full border-b border-[#FFFFFF]/30 bg-transparent font-sans text-base font-medium text-[#FFFFFF] placeholder:text-[#FFFFFF]/35 focus:border-[#FF5D00] focus:outline-none"
             />
           </div>
 
           <div>
-            <label className="mb-1 block font-sans text-[11px] font-semibold uppercase tracking-[0.04em] text-[#000000]/75">
+            <label className="mb-1 block font-sans text-[11px] font-semibold uppercase tracking-[0.04em] text-[#FFFFFF]/55">
               Date &amp; Time
             </label>
             <input
@@ -279,12 +279,12 @@ export function RemindersView({
               required
               value={remindAt}
               onChange={(e) => setRemindAt(e.target.value)}
-              className="h-10 w-full border-b-2 border-[#000000]/40 bg-transparent font-sans text-sm font-semibold text-[#000000] focus:border-[#000000] focus:outline-none"
+              className="h-10 w-full border-b border-[#FFFFFF]/30 bg-transparent font-sans text-sm font-semibold text-[#FFFFFF] [color-scheme:dark] focus:border-[#FF5D00] focus:outline-none"
             />
           </div>
 
           <div>
-            <label className="mb-2 block font-sans text-[11px] font-semibold uppercase tracking-[0.04em] text-[#000000]/75">
+            <label className="mb-2 block font-sans text-[11px] font-semibold uppercase tracking-[0.04em] text-[#FFFFFF]/55">
               Repeat
             </label>
             <div className="flex items-center gap-5">
@@ -297,8 +297,8 @@ export function RemindersView({
                     onClick={() => setRepeat(option.id)}
                     className={`font-sans text-xs font-bold uppercase transition-colors focus:outline-none ${
                       selected
-                        ? 'text-[#FFFFFF] underline decoration-2 underline-offset-4'
-                        : 'text-[#000000]/70 hover:text-[#000000]'
+                        ? 'text-[#FF5D00] underline decoration-2 underline-offset-4'
+                        : 'text-[#FFFFFF]/55 hover:text-[#FFFFFF]'
                     }`}
                   >
                     {option.label}
@@ -313,7 +313,7 @@ export function RemindersView({
             whileHover={{ x: 2 }}
             whileTap={{ scale: 0.97 }}
             transition={TACTILE_SPRING}
-            className="h-10 bg-[#000000] px-6 font-display text-xs font-bold tracking-[0.08em] text-[#FFFFFF] uppercase transition-opacity hover:opacity-85"
+            className="h-10 bg-[#FF5D00] px-6 font-display text-xs font-bold tracking-[0.08em] text-[#000000] uppercase transition-opacity hover:opacity-90"
           >
             Schedule
           </motion.button>
@@ -322,16 +322,16 @@ export function RemindersView({
         <div className="reminder-col-reveal space-y-10 lg:col-span-8">
           {sections.map((section) => (
             <div key={section.id}>
-              <div className="mb-2 flex items-baseline justify-between border-b border-[#000000]/25 pb-2">
-                <h2 className="font-display text-lg font-bold uppercase tracking-[-0.02em] text-[#000000]">
+              <div className="mb-2 flex items-baseline justify-between border-b border-[#FFFFFF]/20 pb-2">
+                <h2 className="font-display text-lg font-bold uppercase tracking-[-0.02em] text-[#FFFFFF]">
                   {section.title}
                 </h2>
-                <span className="font-sans text-xs font-bold tabular-nums text-[#000000]/70">
+                <span className="font-sans text-xs font-bold tabular-nums text-[#FFFFFF]/55">
                   {section.items.length}
                 </span>
               </div>
 
-              <div className="divide-y divide-[#000000]/16">
+              <div className="divide-y divide-[#FFFFFF]/15">
                 <AnimatePresence mode="popLayout" initial={false}>
                   {section.items.length === 0 ? (
                     <motion.div
@@ -341,7 +341,7 @@ export function RemindersView({
                       animate={{ opacity: 1 }}
                       exit={{ opacity: 0 }}
                       transition={WEIGHTED_SPRING}
-                      className="py-5 font-sans text-xs font-medium text-[#000000]/65"
+                      className="py-5 font-sans text-xs font-medium text-[#FFFFFF]/50"
                     >
                       {section.emptyText}
                     </motion.div>
@@ -362,13 +362,13 @@ export function RemindersView({
                             <p
                               className={`truncate font-display text-lg font-bold uppercase tracking-[-0.02em] ${
                                 isDone
-                                  ? 'text-[#000000]/45 line-through'
+                                  ? 'text-[#FFFFFF]/35 line-through'
                                   : 'text-[#FFFFFF]'
                               }`}
                             >
                               {item.title}
                             </p>
-                            <div className="mt-0.5 flex flex-wrap items-center gap-3 font-sans text-xs font-semibold uppercase text-[#000000]/75">
+                            <div className="mt-0.5 flex flex-wrap items-center gap-3 font-sans text-xs font-semibold uppercase text-[#FFFFFF]/60">
                               <span className="tabular-nums">
                                 {formatReminderStamp(item.remindAt)}
                               </span>
@@ -380,7 +380,7 @@ export function RemindersView({
 
                           <div className="flex shrink-0 items-center gap-4">
                             {!isDone && (
-                              <span className="font-sans text-xs font-bold tabular-nums text-[#000000]">
+                              <span className="font-sans text-xs font-bold tabular-nums text-[#FF5D00]">
                                 {formatCountdown(item.remindAt, nowMs)}
                               </span>
                             )}
@@ -392,8 +392,8 @@ export function RemindersView({
                               transition={TACTILE_SPRING}
                               className={`px-3 py-1 font-display text-[11px] font-bold uppercase tracking-[0.06em] transition-opacity ${
                                 isDone
-                                  ? 'border border-[#000000]/40 text-[#000000]'
-                                  : 'bg-[#000000] text-[#FFFFFF]'
+                                  ? 'border border-[#FFFFFF]/35 text-[#FFFFFF]'
+                                  : 'bg-[#FFFFFF] text-[#000000]'
                               }`}
                             >
                               {isDone ? 'Restore' : 'Dismiss'}
@@ -406,7 +406,7 @@ export function RemindersView({
                               whileTap={{ scale: 0.9 }}
                               transition={TACTILE_SPRING}
                               aria-label={`Delete ${item.title}`}
-                              className="text-[#000000]/60 transition-colors hover:text-[#000000]"
+                              className="text-[#FFFFFF]/45 transition-colors hover:text-[#FFFFFF]"
                             >
                               <Trash2 className="h-4 w-4" />
                             </motion.button>

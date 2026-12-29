@@ -30,7 +30,7 @@ function offsetDateTimeIso(daysOffset: number, hours: number, minutes: number): 
 export const NAV_MODULES: ModuleDefinition[] = [
   { id: 'todos', path: '/todos', label: 'Tasks' },
   { id: 'reminders', path: '/reminders', label: 'Reminders' },
-  { id: 'yt-timeline', path: '/yt-timeline', label: 'YT Timeline' },
+  { id: 'yt-timeline', path: '/yt', label: 'YT' },
   { id: 'notes', path: '/notes', label: 'Notes' },
   { id: 'tools', path: '/tools', label: 'Tools' },
   { id: 'about', path: '/about', label: 'About' },

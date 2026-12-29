@@ -244,7 +244,7 @@ export function NotesVaultView({ items, onItemsChange }: NotesVaultViewProps) {
       className="mx-auto w-full max-w-[1600px] px-5 pt-6 pb-16 sm:px-8 lg:px-12"
     >
       <div className="mb-8 flex flex-col justify-between gap-6 border-b border-[#0a0a0a] pb-6 md:flex-row md:items-end">
-        <h1 className="vault-header-reveal font-display text-[clamp(2.8rem,6.5vw,5.5rem)] font-bold uppercase leading-[0.88] tracking-[-0.045em] text-[#ffffff]">
+        <h1 className="vault-header-reveal font-display text-[clamp(2.8rem,6.5vw,5.5rem)] font-bold uppercase leading-[0.88] tracking-[-0.045em] text-[#0a0a0a]">
           NOTES &amp; PDFs
         </h1>
 
@@ -275,7 +275,7 @@ export function NotesVaultView({ items, onItemsChange }: NotesVaultViewProps) {
               value={linkUrl}
               onChange={(e) => setLinkUrl(e.target.value)}
               placeholder="https://arxiv.org/abs/..."
-              className="h-10 w-full border-b-2 border-[#0a0a0a]/45 bg-transparent font-sans text-sm font-medium text-[#ffffff] placeholder:text-[#ffffff]/60 focus:border-[#ffffff] focus:outline-none"
+              className="h-10 w-full border-b border-[#0a0a0a]/30 bg-transparent font-sans text-sm font-medium text-[#0a0a0a] placeholder:text-[#0a0a0a]/40 focus:border-[#0a0a0a] focus:outline-none"
             />
           </div>
 
@@ -288,7 +288,7 @@ export function NotesVaultView({ items, onItemsChange }: NotesVaultViewProps) {
               value={linkTitle}
               onChange={(e) => setLinkTitle(e.target.value)}
               placeholder="Reading title"
-              className="h-10 w-full border-b-2 border-[#0a0a0a]/45 bg-transparent font-sans text-sm font-medium text-[#ffffff] placeholder:text-[#ffffff]/60 focus:border-[#ffffff] focus:outline-none"
+              className="h-10 w-full border-b border-[#0a0a0a]/30 bg-transparent font-sans text-sm font-medium text-[#0a0a0a] placeholder:text-[#0a0a0a]/40 focus:border-[#0a0a0a] focus:outline-none"
             />
           </div>
 
@@ -410,20 +410,20 @@ export function NotesVaultView({ items, onItemsChange }: NotesVaultViewProps) {
                   className="min-w-0 flex-1 text-left focus:outline-none"
                 >
                   <div className="flex items-baseline gap-4">
-                    <span className="w-11 shrink-0 font-display text-xs font-bold tracking-[0.08em] text-[#0a0a0a] uppercase">
+                    <span className="w-11 shrink-0 font-display text-xs font-bold tracking-[0.08em] text-[#0a0a0a]/55 uppercase">
                       {TYPE_LABELS[item.type]}
                     </span>
-                    <h2 className="truncate font-display text-lg font-bold uppercase tracking-[-0.02em] text-[#ffffff] transition-opacity group-hover:opacity-85 sm:text-xl">
+                    <h2 className="truncate font-display text-lg font-bold uppercase tracking-[-0.02em] text-[#0a0a0a] transition-colors group-hover:text-[#FF5D00] sm:text-xl">
                       {item.title}
                     </h2>
                   </div>
-                  <p className="mt-1 truncate pl-15 font-sans text-xs font-medium text-[#0a0a0a]/80 sm:text-sm">
+                  <p className="mt-1 truncate pl-15 font-sans text-xs font-medium text-[#0a0a0a]/65 sm:text-sm">
                     {item.preview}
                   </p>
                 </button>
 
                 <div className="flex shrink-0 items-center justify-between gap-5 pl-15 sm:justify-end sm:pl-0">
-                  <span className="font-sans text-xs font-bold tabular-nums text-[#0a0a0a]/75 uppercase">
+                  <span className="font-sans text-xs font-bold tabular-nums text-[#0a0a0a]/60 uppercase">
                     {formatVaultDate(item.updatedAt)}
                   </span>
 
@@ -433,7 +433,7 @@ export function NotesVaultView({ items, onItemsChange }: NotesVaultViewProps) {
                       onClick={() => openItem(item)}
                       whileTap={{ scale: 0.94 }}
                       transition={TACTILE_SPRING}
-                      className="inline-flex items-center gap-1 font-display text-xs font-bold text-[#0a0a0a] uppercase hover:text-[#ffffff]"
+                      className="inline-flex items-center gap-1 font-display text-xs font-bold text-[#0a0a0a] uppercase hover:text-[#FF5D00]"
                     >
                       <span>{item.type === 'link' ? 'Visit' : 'Open'}</span>
                       <ArrowUpRight className="h-3.5 w-3.5" />
