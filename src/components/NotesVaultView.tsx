@@ -241,10 +241,10 @@ export function NotesVaultView({ items, onItemsChange }: NotesVaultViewProps) {
       onDragOver={handleDragOver}
       onDragLeave={handleDragLeave}
       onDrop={handleDrop}
-      className="mx-auto w-full max-w-[1600px] px-5 pt-6 pb-16 sm:px-8 lg:px-12"
+      className="mx-auto w-full max-w-[1440px] px-5 pt-6 pb-16 sm:px-8 lg:px-12 xl:px-16 2xl:max-w-[1600px] 2xl:px-24"
     >
       <div className="mb-8 flex flex-col justify-between gap-6 border-b border-[#0a0a0a] pb-6 md:flex-row md:items-end">
-        <h1 className="vault-header-reveal font-display text-[clamp(2.8rem,6.5vw,5.5rem)] font-bold uppercase leading-[0.88] tracking-[-0.045em] text-[#0a0a0a]">
+        <h1 className="vault-header-reveal font-display text-[clamp(2.5rem,5vw,4.5rem)] font-bold uppercase leading-[0.88] tracking-[-0.045em] text-[#0a0a0a]">
           NOTES &amp; PDFs
         </h1>
 

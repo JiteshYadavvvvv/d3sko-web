@@ -31,7 +31,7 @@ export function TopBar({
         fixed ? 'fixed top-0 right-0 left-0' : 'sticky top-0'
       } z-50 w-full transition-colors duration-300`}
     >
-      <div className="mx-auto flex max-w-[1600px] flex-wrap items-baseline justify-between gap-x-8 gap-y-3 px-5 py-5 sm:px-8 sm:py-6 lg:px-12">
+      <div className="mx-auto flex max-w-[1440px] flex-wrap items-baseline justify-between gap-x-8 gap-y-3 px-5 py-5 sm:px-8 sm:py-6 lg:px-12 xl:px-16 2xl:max-w-[1720px] 2xl:px-24">
         <motion.button
           type="button"
           onClick={() => onSelectModule('overview')}

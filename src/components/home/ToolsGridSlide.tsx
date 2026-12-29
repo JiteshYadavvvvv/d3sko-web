@@ -42,11 +42,11 @@ export const ToolsGridSlide = forwardRef<HTMLElement, ToolsGridSlideProps>(
     return (
       <section
         ref={ref}
-        className="flex min-h-screen w-full items-center bg-[#C8332B] px-5 pt-28 pb-24 text-[#FFFFFF] sm:px-8 lg:px-12"
+        className="flex min-h-[100dvh] w-full items-center bg-[#C8332B] px-5 pt-28 pb-24 text-[#FFFFFF] sm:px-8 lg:px-12 xl:px-16 2xl:px-24"
       >
-        <div className="mx-auto grid w-full max-w-[1600px] grid-cols-1 items-center gap-14 lg:grid-cols-12 lg:gap-16">
+        <div className="mx-auto grid w-full max-w-[1440px] grid-cols-1 items-center gap-14 lg:grid-cols-12 lg:gap-16 2xl:max-w-[1720px]">
           <div className="lg:col-span-6">
-            <h2 className="font-display text-[clamp(2.6rem,5.5vw,4.75rem)] font-bold leading-[0.95] tracking-[-0.04em] text-[#FFFFFF]">
+            <h2 className="font-display text-[clamp(2.4rem,4.6vw,4.5rem)] font-bold leading-[0.95] tracking-[-0.04em] text-[#FFFFFF]">
               <span className="block overflow-hidden pb-1">
                 <span className="slide3-reveal block">A Selection</span>
               </span>

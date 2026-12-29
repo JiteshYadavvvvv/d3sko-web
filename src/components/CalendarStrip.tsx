@@ -164,7 +164,7 @@ export function CalendarStrip({
     <section
       ref={stripRef}
       aria-label="Full-year study calendar"
-      className="mx-auto w-full max-w-[1600px] px-5 pt-2 pb-10 sm:px-8 sm:pb-12 lg:px-12"
+      className="mx-auto w-full max-w-[1440px] px-5 pt-2 pb-10 sm:px-8 sm:pb-12 lg:px-12 xl:px-16 2xl:max-w-[1720px] 2xl:px-24"
     >
       <AnimatePresence initial={false}>
         {selectedDate && (

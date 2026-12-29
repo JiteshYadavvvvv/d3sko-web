@@ -41,7 +41,7 @@ export function ToolsView() {
   return (
     <section
       ref={containerRef}
-      className="mx-auto w-full max-w-[1600px] px-5 pt-6 pb-16 sm:px-8 lg:px-12"
+      className="mx-auto w-full max-w-[1440px] px-5 pt-6 pb-16 sm:px-8 lg:px-12 xl:px-16 2xl:max-w-[1600px] 2xl:px-24"
     >
       <div className="mb-8 border-b border-[#FFFFFF]/20 pb-6">
         <div className="overflow-hidden">
@@ -49,7 +49,7 @@ export function ToolsView() {
             Student Daily Tools
           </span>
         </div>
-        <h1 className="mt-2 overflow-hidden font-display text-[clamp(2.8rem,6.5vw,5.5rem)] font-bold uppercase leading-[0.88] tracking-[-0.045em] text-[#FFFFFF]">
+        <h1 className="mt-2 overflow-hidden font-display text-[clamp(2.5rem,5vw,4.5rem)] font-bold uppercase leading-[0.88] tracking-[-0.045em] text-[#FFFFFF]">
           <span className="tool-title-line block">{currentTab.headline}</span>
         </h1>
       </div>

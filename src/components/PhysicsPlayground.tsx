@@ -221,7 +221,7 @@ export function PhysicsPlayground({
       ref={arenaRef}
       onPointerMove={handlePointerMove}
       onPointerLeave={() => setPointer((prev) => ({ ...prev, active: false }))}
-      className="relative mx-auto flex min-h-[58vh] w-full max-w-[1600px] flex-1 items-center justify-center overflow-hidden px-5 py-12 sm:min-h-[64vh] sm:px-8 lg:px-12"
+      className="relative mx-auto flex min-h-[clamp(360px,54dvh,640px)] w-full max-w-[1440px] flex-1 items-center justify-center overflow-hidden px-5 py-10 sm:px-8 lg:px-12 xl:px-16 2xl:max-w-[1720px] 2xl:px-24"
     >
       {clusters.map((todo, idx) => (
         <FloatingWord
@@ -236,7 +236,7 @@ export function PhysicsPlayground({
       ))}
 
       <div className="pointer-events-none relative z-20 mx-auto flex w-full max-w-2xl flex-col items-center text-center">
-        <h1 className="hero-prompt-reveal font-display text-[clamp(2.2rem,5.4vw,4.6rem)] font-bold uppercase leading-[0.94] tracking-[-0.045em] text-[#FFFFFF]">
+        <h1 className="hero-prompt-reveal font-display text-[clamp(2rem,4.5vw,4.25rem)] font-bold uppercase leading-[0.94] tracking-[-0.045em] text-[#FFFFFF]">
           WHAT&apos;S ON YOUR DESK TODAY?
         </h1>
 

@@ -9,6 +9,7 @@ import type {
   TodoItem,
   VaultItem,
   YtCourseItem,
+  YtQueueItem,
 } from '../types/workspace';
 
 function localDateIso(date: Date): string {
@@ -471,6 +472,42 @@ export const MOCK_VAULT_ITEMS: VaultItem[] = [
     storagePath: 'd3sko-notes/Boyd_Convex_Optimization_Ch04.pdf',
     createdAt: offsetDateTimeIso(-4, 15, 0),
     updatedAt: offsetDateTimeIso(-4, 15, 0),
+  },
+];
+
+export const MOCK_YT_QUEUE: YtQueueItem[] = [
+  {
+    id: 'ytq-01',
+    videoId: 'fNk_zzaMoSs',
+    title: '3Blue1Brown — Vectors & Linear Combinations',
+    url: 'https://www.youtube.com/watch?v=fNk_zzaMoSs',
+    thumbnailUrl: 'https://i.ytimg.com/vi/fNk_zzaMoSs/hqdefault.jpg',
+    embedUrl: 'https://www.youtube-nocookie.com/embed/fNk_zzaMoSs',
+    deadlineAt: offsetDateTimeIso(0, 22, 30),
+    completed: false,
+    createdAt: offsetDateTimeIso(-1, 10, 0),
+  },
+  {
+    id: 'ytq-02',
+    videoId: '7K1sB05pE0A',
+    title: 'MIT 18.06 — Elimination with Matrices',
+    url: 'https://www.youtube.com/watch?v=7K1sB05pE0A',
+    thumbnailUrl: 'https://i.ytimg.com/vi/7K1sB05pE0A/hqdefault.jpg',
+    embedUrl: 'https://www.youtube-nocookie.com/embed/7K1sB05pE0A',
+    deadlineAt: offsetDateTimeIso(2, 18, 0),
+    completed: false,
+    createdAt: offsetDateTimeIso(-2, 14, 0),
+  },
+  {
+    id: 'ytq-03',
+    videoId: 'aircAruvnKk',
+    title: 'Neural Networks — Backpropagation Intuition',
+    url: 'https://www.youtube.com/watch?v=aircAruvnKk',
+    thumbnailUrl: 'https://i.ytimg.com/vi/aircAruvnKk/hqdefault.jpg',
+    embedUrl: 'https://www.youtube-nocookie.com/embed/aircAruvnKk',
+    deadlineAt: offsetDateTimeIso(-1, 20, 0),
+    completed: true,
+    createdAt: offsetDateTimeIso(-3, 11, 30),
   },
 ];
 

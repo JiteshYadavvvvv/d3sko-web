@@ -4,6 +4,7 @@ import {
   MOCK_TODOS,
   MOCK_VAULT_ITEMS,
   MOCK_YT_COURSES,
+  MOCK_YT_QUEUE,
   getSeededSyllabus,
 } from '../data/mockWorkspace';
 import type {
@@ -13,6 +14,7 @@ import type {
   CreateNoteInput,
   CreateReminderInput,
   CreateTodoInput,
+  CreateYtQueueInput,
   ReminderItem,
   StudentQuickLink,
   SyllabusCourse,
@@ -20,12 +22,15 @@ import type {
   UpdateNoteInput,
   VaultItem,
   YtCourseItem,
+  YtQueueItem,
 } from '../types/workspace';
+import { parseYouTubeUrl } from './youtube';
 
 const TODOS_STORAGE_KEY = 'd3sko:todos:v2';
 const REMINDERS_STORAGE_KEY = 'd3sko:reminders:v1';
 const NOTES_STORAGE_KEY = 'd3sko:notes:v1';
 const ACADEMICS_STORAGE_KEY = 'd3sko:academics:v1';
+const YT_QUEUE_STORAGE_KEY = 'd3sko:yt-queue:v1';
 
 const pdfSessionUrls = new Map<string, string>();
 
@@ -316,6 +321,57 @@ export const api = {
         source: 'stub',
         endpoint: this.endpoint,
       };
+    },
+  },
+
+  ytQueue: {
+    endpoint: buildApiUrl('/api/yt-queue'),
+
+    listSync(): YtQueueItem[] {
+      return readStorage<YtQueueItem[]>(YT_QUEUE_STORAGE_KEY, MOCK_YT_QUEUE);
+    },
+
+    async list(): Promise<ApiStubResponse<YtQueueItem[]>> {
+      return {
+        data: this.listSync(),
+        source: 'local',
+        endpoint: this.endpoint,
+      };
+    },
+
+    async create(input: CreateYtQueueInput): Promise<YtQueueItem> {
+      const parsed = parseYouTubeUrl(input.url);
+      if (!parsed) {
+        throw new Error('Invalid YouTube URL');
+      }
+      const created: YtQueueItem = {
+        id: createId('ytq'),
+        videoId: parsed.videoId,
+        title: input.title?.trim() || `YouTube Lecture (${parsed.videoId})`,
+        url: parsed.watchUrl,
+        thumbnailUrl: parsed.thumbnailUrl,
+        embedUrl: parsed.embedUrl,
+        deadlineAt: new Date(input.deadlineAt).toISOString(),
+        completed: false,
+        createdAt: new Date().toISOString(),
+      };
+      const next = [created, ...this.listSync()];
+      writeStorage(YT_QUEUE_STORAGE_KEY, next);
+      return created;
+    },
+
+    async toggle(id: string): Promise<YtQueueItem[]> {
+      const next = this.listSync().map((item) =>
+        item.id === id ? { ...item, completed: !item.completed } : item,
+      );
+      writeStorage(YT_QUEUE_STORAGE_KEY, next);
+      return next;
+    },
+
+    async remove(id: string): Promise<YtQueueItem[]> {
+      const next = this.listSync().filter((item) => item.id !== id);
+      writeStorage(YT_QUEUE_STORAGE_KEY, next);
+      return next;
     },
   },
 

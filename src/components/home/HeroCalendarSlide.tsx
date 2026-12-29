@@ -29,7 +29,7 @@ export const HeroCalendarSlide = forwardRef<HTMLDivElement, HeroCalendarSlidePro
     return (
       <div
         ref={ref}
-        className="flex min-h-screen w-full flex-col justify-between bg-[#FF5D00] pt-24 pb-10 text-[#000000]"
+        className="flex min-h-[100dvh] w-full flex-col justify-between bg-[#FF5D00] pt-24 pb-10 text-[#000000]"
       >
         <PhysicsPlayground
           todos={todos}

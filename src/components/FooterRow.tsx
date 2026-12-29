@@ -24,7 +24,7 @@ export function FooterRow({ inkTone, onSelectModule }: FooterRowProps) {
 
   return (
     <footer className="w-full transition-colors duration-300">
-      <div className="mx-auto flex max-w-[1600px] flex-col items-start justify-between gap-3 px-5 py-5 sm:flex-row sm:items-center sm:px-8 lg:px-12">
+      <div className="mx-auto flex max-w-[1440px] flex-col items-start justify-between gap-3 px-5 py-5 sm:flex-row sm:items-center sm:px-8 lg:px-12 xl:px-16 2xl:max-w-[1720px] 2xl:px-24">
         <div className={`flex items-center gap-1.5 font-sans text-xs font-medium transition-colors duration-300 ${textColor}`}>
           <span>© d3sko 2026</span>
           <span>|</span>

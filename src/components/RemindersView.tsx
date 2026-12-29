@@ -226,11 +226,11 @@ export function RemindersView({
   return (
     <section
       ref={containerRef}
-      className="mx-auto w-full max-w-[1600px] px-5 pt-6 pb-16 sm:px-8 lg:px-12"
+      className="mx-auto w-full max-w-[1440px] px-5 pt-6 pb-16 sm:px-8 lg:px-12 xl:px-16 2xl:max-w-[1600px] 2xl:px-24"
     >
       <div className="reminder-col-reveal mb-10 grid grid-cols-1 gap-6 border-b border-[#FFFFFF]/20 pb-6 lg:grid-cols-12 lg:items-end">
         <div className="lg:col-span-7">
-          <h1 className="font-display text-[clamp(2.8rem,6.5vw,5.5rem)] font-bold uppercase leading-[0.88] tracking-[-0.045em] text-[#FFFFFF]">
+          <h1 className="font-display text-[clamp(2.5rem,5vw,4.5rem)] font-bold uppercase leading-[0.88] tracking-[-0.045em] text-[#FFFFFF]">
             REMINDERS
           </h1>
         </div>

@@ -33,10 +33,10 @@ export function AboutView({ onBackHome }: AboutViewProps) {
   return (
     <section
       ref={containerRef}
-      className="mx-auto flex w-full max-w-[1600px] flex-1 items-center px-5 py-16 sm:px-8 lg:px-12"
+      className="mx-auto flex w-full max-w-[1440px] flex-1 items-center px-5 py-16 sm:px-8 lg:px-12 xl:px-16 2xl:max-w-[1600px] 2xl:px-24"
     >
       <div className="max-w-2xl">
-        <h1 className="font-display text-[clamp(2.8rem,6vw,5.25rem)] font-bold leading-[0.94] tracking-[-0.045em] text-[#111111]">
+        <h1 className="font-display text-[clamp(2.5rem,5vw,4.5rem)] font-bold leading-[0.94] tracking-[-0.045em] text-[#111111]">
           <span className="block overflow-hidden pb-2">
             <span className="about-simple-reveal block">About d3sko</span>
           </span>

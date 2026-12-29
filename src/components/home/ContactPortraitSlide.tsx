@@ -21,11 +21,11 @@ export const ContactPortraitSlide = forwardRef<HTMLElement, ContactPortraitSlide
     return (
       <section
         ref={ref}
-        className="relative grid min-h-screen w-full grid-cols-1 bg-[#000000] text-[#FFFFFF] lg:h-screen lg:grid-cols-2"
+        className="relative grid min-h-[100dvh] w-full grid-cols-1 bg-[#000000] text-[#FFFFFF] lg:h-[100dvh] lg:grid-cols-2"
       >
-        <div className="flex flex-col justify-between px-5 pt-28 pb-8 sm:px-8 lg:px-12 lg:pt-28 lg:pb-10">
+        <div className="flex flex-col justify-between px-5 pt-28 pb-8 sm:px-8 lg:px-12 lg:pt-28 lg:pb-10 xl:px-16 2xl:px-24">
           <div className="my-auto max-w-lg py-10 lg:py-0">
-            <h2 className="font-display text-[clamp(2.75rem,5.4vw,4.75rem)] font-bold leading-[0.95] tracking-[-0.04em] text-[#FFFFFF]">
+            <h2 className="font-display text-[clamp(2.5rem,4.6vw,4.5rem)] font-bold leading-[0.95] tracking-[-0.04em] text-[#FFFFFF]">
               <span className="block overflow-hidden pb-1">
                 <span className="slide4-reveal block">Let&apos;s work</span>
               </span>

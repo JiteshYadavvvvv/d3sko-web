@@ -112,6 +112,26 @@ export interface StudentQuickLink {
   targetModule?: ModuleId;
 }
 
+export type YtFilter = 'all' | 'due-soon' | 'overdue' | 'completed';
+
+export interface YtQueueItem {
+  id: string;
+  videoId: string;
+  title: string;
+  url: string;
+  thumbnailUrl: string;
+  embedUrl: string;
+  deadlineAt: string;
+  completed: boolean;
+  createdAt: string;
+}
+
+export interface CreateYtQueueInput {
+  url: string;
+  title?: string;
+  deadlineAt: string;
+}
+
 export interface YtCourseItem {
   id: string;
   courseCode: string;

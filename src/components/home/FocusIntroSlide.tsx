@@ -15,11 +15,11 @@ export const FocusIntroSlide = forwardRef<HTMLElement, FocusIntroSlideProps>(
     return (
       <section
         ref={ref}
-        className="flex min-h-screen w-full items-center bg-[#F7F7F5] px-5 pt-28 pb-24 text-[#111111] sm:px-8 lg:px-12"
+        className="flex min-h-[100dvh] w-full items-center bg-[#F7F7F5] px-5 pt-28 pb-24 text-[#111111] sm:px-8 lg:px-12 xl:px-16 2xl:px-24"
       >
-        <div className="mx-auto grid w-full max-w-[1600px] grid-cols-1 items-center gap-14 lg:grid-cols-12 lg:gap-16">
+        <div className="mx-auto grid w-full max-w-[1440px] grid-cols-1 items-center gap-14 lg:grid-cols-12 lg:gap-16 2xl:max-w-[1720px]">
           <div className="lg:col-span-6">
-            <h2 className="font-display text-[clamp(3rem,6.4vw,5.75rem)] font-bold leading-[0.94] tracking-[-0.045em] text-[#111111]">
+            <h2 className="font-display text-[clamp(2.6rem,5vw,5rem)] font-bold leading-[0.94] tracking-[-0.045em] text-[#111111]">
               <span className="block overflow-hidden pb-1">
                 <span className="slide2-reveal block">Built for</span>
               </span>

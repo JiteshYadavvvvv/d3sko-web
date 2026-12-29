@@ -6,12 +6,12 @@ import { AboutView } from './components/AboutView';
 import { AcademicsView } from './components/AcademicsView';
 import { FooterRow } from './components/FooterRow';
 import { HomeShowcaseView } from './components/HomeShowcaseView';
-import { ModuleStubView } from './components/ModuleStubView';
 import { NotesVaultView } from './components/NotesVaultView';
 import { RemindersView } from './components/RemindersView';
 import { TodosView } from './components/TodosView';
 import { ToolsView } from './components/ToolsView';
 import { TopBar } from './components/TopBar';
+import { YtTimelineView } from './components/YtTimelineView';
 import { ALL_MODULES } from './data/mockWorkspace';
 import { api } from './lib/api';
 import { MODULE_SWITCH_TRANSITION } from './lib/motion';
@@ -21,6 +21,7 @@ import type {
   SyllabusUnit,
   TodoItem,
   VaultItem,
+  YtQueueItem,
 } from './types/workspace';
 
 interface RouteSurface {
@@ -61,8 +62,8 @@ const ROUTE_SURFACES: Record<ModuleId, RouteSurface> = {
     inkTone: 'white',
   },
   'yt-timeline': {
-    bgHex: '#000000',
-    surfaceClass: 'bg-[#000000] text-[#FFFFFF]',
+    bgHex: '#050505',
+    surfaceClass: 'bg-[#050505] text-[#FFFFFF]',
     inkTone: 'white',
   },
   tools: {
@@ -97,6 +98,9 @@ export function App() {
   );
   const [vaultItems, setVaultItems] = useState<VaultItem[]>(() =>
     api.notes.listSync(),
+  );
+  const [ytItems, setYtItems] = useState<YtQueueItem[]>(() =>
+    api.ytQueue.listSync(),
   );
   const [selectedDate, setSelectedDate] = useState<string | null>(null);
 
@@ -303,7 +307,10 @@ export function App() {
                 exit={{ opacity: 0, y: -10 }}
                 transition={MODULE_SWITCH_TRANSITION}
               >
-                <ModuleStubView />
+                <YtTimelineView
+                  items={ytItems}
+                  onItemsChange={setYtItems}
+                />
               </motion.div>
             )}
 
