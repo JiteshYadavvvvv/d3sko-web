@@ -4,11 +4,10 @@ import { useCallback, useEffect, useState } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import { AboutView } from './components/AboutView';
 import { AcademicsView } from './components/AcademicsView';
-import { CalendarStrip } from './components/CalendarStrip';
 import { FooterRow } from './components/FooterRow';
+import { HomeShowcaseView } from './components/HomeShowcaseView';
 import { ModuleStubView } from './components/ModuleStubView';
 import { NotesVaultView } from './components/NotesVaultView';
-import { PhysicsPlayground } from './components/PhysicsPlayground';
 import { RemindersView } from './components/RemindersView';
 import { TodosView } from './components/TodosView';
 import { ToolsView } from './components/ToolsView';
@@ -41,6 +40,11 @@ const ROUTE_SURFACES: Record<ModuleId, RouteSurface> = {
     surfaceClass: 'bg-[#F4F2EE] text-[#0a0a0a]',
     inkTone: 'black',
   },
+  about: {
+    bgHex: '#F7F7F5',
+    surfaceClass: 'bg-[#F7F7F5] text-[#111111]',
+    inkTone: 'black',
+  },
   todos: {
     bgHex: '#000000',
     surfaceClass: 'bg-[#000000] text-[#FFFFFF]',
@@ -66,11 +70,6 @@ const ROUTE_SURFACES: Record<ModuleId, RouteSurface> = {
     surfaceClass: 'bg-[#000000] text-[#FFFFFF]',
     inkTone: 'white',
   },
-  about: {
-    bgHex: '#F7F7F5',
-    surfaceClass: 'bg-[#F7F7F5] text-[#111111]',
-    inkTone: 'black',
-  },
 };
 
 function resolveModuleFromPath(pathname: string): ModuleId {
@@ -91,7 +90,7 @@ export function App() {
       ? resolveModuleFromPath(window.location.pathname)
       : 'overview',
   );
-  const [aboutInkTone, setAboutInkTone] = useState<'black' | 'white'>('black');
+  const [homeInkTone, setHomeInkTone] = useState<'black' | 'white'>('black');
   const [todos, setTodos] = useState<TodoItem[]>(() => api.todos.listSync());
   const [reminders, setReminders] = useState<ReminderItem[]>(() =>
     api.reminders.listSync(),
@@ -111,11 +110,11 @@ export function App() {
   }, []);
 
   const surface = ROUTE_SURFACES[activeModule];
-  const isAbout = activeModule === 'about';
-  const headerInkTone = isAbout ? aboutInkTone : surface.inkTone;
+  const isOverview = activeModule === 'overview';
+  const headerInkTone = isOverview ? homeInkTone : surface.inkTone;
 
-  const handleAboutToneChange = useCallback((tone: 'black' | 'white') => {
-    setAboutInkTone(tone);
+  const handleHomeToneChange = useCallback((tone: 'black' | 'white') => {
+    setHomeInkTone(tone);
   }, []);
 
   useEffect(() => {
@@ -125,7 +124,7 @@ export function App() {
 
   const handleSelectModule = (id: ModuleId) => {
     setActiveModule(id);
-    if (id === 'about') setAboutInkTone('black');
+    if (id === 'overview') setHomeInkTone('black');
     const target = ALL_MODULES.find((mod) => mod.id === id);
     if (target && window.location.pathname !== target.path) {
       window.history.pushState(null, '', target.path);
@@ -212,7 +211,7 @@ export function App() {
         <TopBar
           activeModule={activeModule}
           inkTone={headerInkTone}
-          fixed={isAbout}
+          fixed={isOverview}
           onSelectModule={handleSelectModule}
         />
 
@@ -225,19 +224,16 @@ export function App() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={MODULE_SWITCH_TRANSITION}
-                className="flex flex-1 flex-col justify-between"
+                className="flex flex-1 flex-col"
               >
-                <PhysicsPlayground
-                  todos={todos}
-                  onAddTask={handleDropTask}
-                  onToggleTodo={handleToggleTodo}
-                  onOpenTasks={() => handleSelectModule('todos')}
-                />
-                <CalendarStrip
+                <HomeShowcaseView
                   todos={todos}
                   selectedDate={selectedDate}
-                  onSelectDate={setSelectedDate}
+                  onAddTask={handleDropTask}
                   onToggleTodo={handleToggleTodo}
+                  onSelectDate={setSelectedDate}
+                  onSelectModule={handleSelectModule}
+                  onHeaderToneChange={handleHomeToneChange}
                 />
               </motion.div>
             )}
@@ -332,16 +328,13 @@ export function App() {
                 transition={MODULE_SWITCH_TRANSITION}
                 className="flex flex-1 flex-col"
               >
-                <AboutView
-                  onSelectModule={handleSelectModule}
-                  onHeaderToneChange={handleAboutToneChange}
-                />
+                <AboutView onBackHome={() => handleSelectModule('overview')} />
               </motion.div>
             )}
           </AnimatePresence>
         </main>
 
-        {!isAbout && (
+        {!isOverview && (
           <FooterRow
             inkTone={surface.inkTone}
             onSelectModule={handleSelectModule}
