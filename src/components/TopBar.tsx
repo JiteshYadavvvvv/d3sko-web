@@ -8,23 +8,29 @@ import type { ModuleId } from '../types/workspace';
 interface TopBarProps {
   activeModule: ModuleId;
   inkTone: 'black' | 'white';
+  fixed?: boolean;
   onSelectModule: (id: ModuleId) => void;
 }
 
 export function TopBar({
   activeModule,
   inkTone,
+  fixed = false,
   onSelectModule,
 }: TopBarProps) {
   const isWhite = inkTone === 'white';
-  const inkColor = isWhite ? 'text-[#FFFFFF]' : 'text-[#000000]';
+  const inkColor = isWhite ? 'text-[#FFFFFF]' : 'text-[#111111]';
   const mutedInk = isWhite
-    ? 'text-[#FFFFFF]/60 hover:text-[#FFFFFF]'
-    : 'text-[#000000]/70 hover:text-[#000000]';
-  const underlineColor = isWhite ? 'bg-[#FFFFFF]' : 'bg-[#000000]';
+    ? 'text-[#FFFFFF]/65 hover:text-[#FFFFFF]'
+    : 'text-[#111111]/70 hover:text-[#111111]';
+  const underlineColor = isWhite ? 'bg-[#FFFFFF]' : 'bg-[#111111]';
 
   return (
-    <header className="sticky top-0 z-40 w-full transition-colors duration-300">
+    <header
+      className={`${
+        fixed ? 'fixed top-0 right-0 left-0' : 'sticky top-0'
+      } z-40 w-full transition-colors duration-300`}
+    >
       <div className="mx-auto flex max-w-[1600px] flex-wrap items-baseline justify-between gap-x-8 gap-y-3 px-5 py-5 sm:px-8 sm:py-6 lg:px-12">
         <motion.button
           type="button"

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import { AboutView } from './components/AboutView';
 import { AcademicsView } from './components/AcademicsView';
@@ -67,9 +67,9 @@ const ROUTE_SURFACES: Record<ModuleId, RouteSurface> = {
     inkTone: 'white',
   },
   about: {
-    bgHex: '#000000',
-    surfaceClass: 'bg-[#000000] text-[#FFFFFF]',
-    inkTone: 'white',
+    bgHex: '#F7F7F5',
+    surfaceClass: 'bg-[#F7F7F5] text-[#111111]',
+    inkTone: 'black',
   },
 };
 
@@ -91,6 +91,7 @@ export function App() {
       ? resolveModuleFromPath(window.location.pathname)
       : 'overview',
   );
+  const [aboutInkTone, setAboutInkTone] = useState<'black' | 'white'>('black');
   const [todos, setTodos] = useState<TodoItem[]>(() => api.todos.listSync());
   const [reminders, setReminders] = useState<ReminderItem[]>(() =>
     api.reminders.listSync(),
@@ -111,6 +112,11 @@ export function App() {
 
   const surface = ROUTE_SURFACES[activeModule];
   const isAbout = activeModule === 'about';
+  const headerInkTone = isAbout ? aboutInkTone : surface.inkTone;
+
+  const handleAboutToneChange = useCallback((tone: 'black' | 'white') => {
+    setAboutInkTone(tone);
+  }, []);
 
   useEffect(() => {
     document.body.style.backgroundColor = surface.bgHex;
@@ -119,6 +125,7 @@ export function App() {
 
   const handleSelectModule = (id: ModuleId) => {
     setActiveModule(id);
+    if (id === 'about') setAboutInkTone('black');
     const target = ALL_MODULES.find((mod) => mod.id === id);
     if (target && window.location.pathname !== target.path) {
       window.history.pushState(null, '', target.path);
@@ -202,13 +209,12 @@ export function App() {
       <div
         className={`flex min-h-screen flex-col transition-colors duration-300 ${surface.surfaceClass}`}
       >
-        {!isAbout && (
-          <TopBar
-            activeModule={activeModule}
-            inkTone={surface.inkTone}
-            onSelectModule={handleSelectModule}
-          />
-        )}
+        <TopBar
+          activeModule={activeModule}
+          inkTone={headerInkTone}
+          fixed={isAbout}
+          onSelectModule={handleSelectModule}
+        />
 
         <main className="flex flex-1 flex-col">
           <AnimatePresence mode="wait">
@@ -327,8 +333,8 @@ export function App() {
                 className="flex flex-1 flex-col"
               >
                 <AboutView
-                  activeModule={activeModule}
                   onSelectModule={handleSelectModule}
+                  onHeaderToneChange={handleAboutToneChange}
                 />
               </motion.div>
             )}
